@@ -2,7 +2,7 @@
 
 **Verified AI answers for investor relations.**
 
-InvestorBot is a reference implementation of a citation-grounded AI assistant for an IR website, built on [TensorPass AI Connect](https://tensorpass.app/docs/modules/web-components) and an open MCP server. A visitor asks about results, guidance, dividends or filings; the assistant answers only from published disclosures and backs every answer with links to the source documents.
+InvestorBot is a reference implementation of a citation-grounded AI assistant for an Investor Relations website, built on [TensorPass AI Connect](https://tensorpass.app/docs/modules/web-components) and an open MCP server. A visitor asks about results, guidance, dividends or filings; the assistant answers only from published disclosures and backs every answer with links to the source documents.
 
 This repository contains two connected things:
 
@@ -11,6 +11,8 @@ This repository contains two connected things:
 
 > **Demo disclaimer:** Happy Co is fictional. Every document, figure, date, quote, event and share price is synthetic and illustrative. Nothing in this demo is investment, legal or tax advice, a real offer, or real market data.
 
+<img src="public/screenshot.png" alt="Project screenshot">
+Happy Co Investor Relations demo with the Ask IR assistant open
 ---
 
 ## Contents
