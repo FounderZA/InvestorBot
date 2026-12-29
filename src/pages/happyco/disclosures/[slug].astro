@@ -1,0 +1,120 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import HappyCoLayout from '../../../layouts/HappyCoLayout.astro';
+import { documents } from '../../../lib/happyco/kb';
+import { longDate } from '../../../lib/happyco/format';
+
+export const getStaticPaths: GetStaticPaths = async () => {
+  const entries = await getCollection('disclosures');
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+};
+
+interface Props {
+  entry: CollectionEntry<'disclosures'>;
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const { title, badge, form, filedOn, summary } = entry.data;
+
+const toc = headings.filter((heading) => heading.depth === 2);
+const recentDocs = documents.slice(0, 6);
+const currentUrl = `/happyco/disclosures/${entry.id}`;
+---
+
+<HappyCoLayout title={`${title} | Happy Co Investor Relations`} description={summary}>
+  <article>
+    <header class="hc-doc-hero">
+      <div class="hc-wrap">
+        <nav class="hc-crumbs" aria-label="Breadcrumb">
+          <a href="/happyco">Investor Relations</a>
+          <span aria-hidden="true">/</span>
+          <a href="/happyco/#filings">Filings</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{badge}</span>
+        </nav>
+
+        <div class="hc-doc-head">
+          <div class="hc-doc-badges">
+            <span class="hc-badge" data-badge={badge}>{badge}</span>
+            <span class="hc-doc-form">{form}</span>
+          </div>
+          <h1>{title}</h1>
+          <div class="hc-doc-meta">
+            <span>Filed {longDate(filedOn)}</span>
+            <span>Happy Co, Inc. · NYSE: HAPY</span>
+            <span>Illustrative document · fictional company</span>
+          </div>
+          <p class="hc-doc-summary">
+            <strong>Summary</strong>
+            {summary}
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <div class="hc-wrap hc-doc-layout">
+      <div>
+        {toc.length > 2 && (
+          <nav class="hc-toc" aria-label="In this document">
+            <span class="hc-toc-label">In this document</span>
+            <ul>
+              {toc.map((heading) => (
+                <li><a href={`#${heading.slug}`}>{heading.text}</a></li>
+              ))}
+            </ul>
+          </nav>
+        )}
+
+        <div class="hc-prose">
+          <Content />
+        </div>
+
+        <a class="hc-doc-back" href="/happyco/#filings">
+          <svg viewBox="0 0 16 16" fill="none" width="13" height="13" aria-hidden="true"><path d="M12.5 8h-9M7.5 4l-4 4 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          All filings and documents
+        </a>
+      </div>
+
+      <aside class="hc-doc-aside" aria-label="Filing tools">
+        <div class="hc-aside-card">
+          <h3>Recent filings</h3>
+          <div class="hc-aside-list">
+            {recentDocs.map((doc) => (
+              <a
+                href={`/happyco/disclosures/${doc.sourceId}`}
+                aria-current={`/happyco/disclosures/${doc.sourceId}` === currentUrl ? 'page' : undefined}
+              >
+                <span class="hc-badge" data-badge={doc.badge}>{doc.badge}</span>
+                <span>{doc.title}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <div class="hc-ask-card">
+          <h3>Questions about this filing?</h3>
+          <p>
+            Ask the Happy Co IR assistant. It answers from this document and the rest of the filings, and cites
+            what it used.
+          </p>
+          <button
+            class="hc-btn hc-btn-cream hc-btn-sm"
+            type="button"
+            data-ir-chat-open
+            data-ir-chat-target="#ir-chat"
+            aria-controls="ir-chat"
+            aria-expanded="false"
+          >
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5 9.6 6 14 7.6 9.6 9.2 8 13.7 6.4 9.2 2 7.6 6.4 6 8 1.5Z" fill="currentColor"/></svg>
+            Ask IR
+          </button>
+        </div>
+      </aside>
+    </div>
+  </article>
+</HappyCoLayout>

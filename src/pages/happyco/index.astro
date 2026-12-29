@@ -1,0 +1,503 @@
+---
+import HappyCoLayout from '../../layouts/HappyCoLayout.astro';
+import { company } from '../../data/happyco/company';
+import { stockSnapshot } from '../../data/happyco/stock';
+import { events, news } from '../../data/happyco/events';
+import {
+  BALANCE_SHEETS,
+  CASH_FLOWS,
+  GUIDANCE,
+  GUIDANCE_HISTORY,
+  INCOME_STATEMENTS,
+  SEGMENT_RESULTS,
+  quarterlyHighlights,
+} from '../../data/happyco/financials';
+import { documents } from '../../lib/happyco/kb';
+import { pct } from '../../lib/happyco/format';
+
+const q3 = INCOME_STATEMENTS['Q3-2026'];
+const q3Prior = INCOME_STATEMENTS['Q3-2025'];
+const money = (value: number) => `$${value.toFixed(1)}M`;
+
+function changePct(current: number, prior: number): string {
+  const change = ((current - prior) / prior) * 100;
+  return `${change >= 0 ? '+' : ''}${change.toFixed(1)}%`;
+}
+
+const gmQ3 = (q3.grossProfit / q3.netSales) * 100;
+const gmPrior = (q3Prior.grossProfit / q3Prior.netSales) * 100;
+const gmBps = Math.round((gmQ3 - gmPrior) * 100);
+
+const incomeRows = [
+  { label: 'Net sales', cur: money(q3.netSales), prior: money(q3Prior.netSales), change: changePct(q3.netSales, q3Prior.netSales) },
+  { label: 'Gross profit', cur: money(q3.grossProfit), prior: money(q3Prior.grossProfit), change: changePct(q3.grossProfit, q3Prior.grossProfit) },
+  { label: 'Gross margin', cur: pct(gmQ3, 1), prior: pct(gmPrior, 1), change: `+${gmBps} bps` },
+  { label: 'Operating income', cur: money(q3.operatingIncome), prior: money(q3Prior.operatingIncome), change: changePct(q3.operatingIncome, q3Prior.operatingIncome) },
+  { label: 'Net income', cur: money(q3.netIncome), prior: money(q3Prior.netIncome), change: changePct(q3.netIncome, q3Prior.netIncome) },
+  { label: 'Diluted EPS', cur: `$${q3.dilutedEPS.toFixed(2)}`, prior: `$${q3Prior.dilutedEPS.toFixed(2)}`, change: changePct(q3.dilutedEPS, q3Prior.dilutedEPS) },
+];
+
+const segments = SEGMENT_RESULTS['Q3-2026'].segments.map((segment) => ({
+  ...segment,
+  share: (segment.netSales / q3.netSales) * 100,
+}));
+
+const balanceSheet = BALANCE_SHEETS['2026-09-30'];
+const nineMonths = CASH_FLOWS['9M-2026'];
+const balanceStats = [
+  { label: 'Cash & equivalents', value: money(balanceSheet.cashAndEquivalents) },
+  { label: 'Short-term investments', value: money(balanceSheet.shortTermInvestments) },
+  { label: 'Long-term debt', value: money(balanceSheet.longTermDebt) },
+  { label: '9M free cash flow', value: money(nineMonths.freeCashFlow) },
+];
+
+const upcomingEvents = events
+  .filter((event) => event.status === 'upcoming')
+  .sort((a, b) => a.date.localeCompare(b.date));
+const pastEvents = events
+  .filter((event) => event.status === 'past')
+  .sort((a, b) => b.date.localeCompare(a.date));
+
+const shortDate = (iso: string) =>
+  new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(
+    new Date(`${iso}T00:00:00Z`),
+  );
+const monthYear = (iso: string) =>
+  new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' }).format(
+    new Date(`${iso}T00:00:00Z`),
+  );
+const dayNumber = (iso: string) => new Date(`${iso}T00:00:00Z`).getUTCDate();
+
+const snap = stockSnapshot;
+const rangePos = ((snap.price - snap.week52Low) / (snap.week52High - snap.week52Low)) * 100;
+const priorClose = `$${snap.previousClose.toFixed(2)}`;
+---
+
+<HappyCoLayout title="Happy Co — Investor Relations">
+  <section class="hc-hero">
+    <div class="hc-wrap hc-hero-grid">
+      <div class="hc-hero-copy">
+        <p class="hc-pill"><span class="hc-pill-dot"></span>Investor Relations · Q3 2026 results</p>
+        <h1>A happier everyday, <em>growing</em> 16.8%.</h1>
+        <p class="hc-lede">
+          Happy Co makes feel-good drinks and snacks found in about {company.retailDoors.toLocaleString('en-US')} retail
+          doors. In the third quarter of 2026, net sales reached $256.3 million and adjusted EBITDA rose 26.2%.
+        </p>
+        <div class="hc-hero-actions">
+          <button class="hc-btn hc-btn-primary" type="button" data-ir-chat-open data-ir-chat-target="#ir-chat" aria-controls="ir-chat" aria-expanded="false">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5 9.6 6 14 7.6 9.6 9.2 8 13.7 6.4 9.2 2 7.6 6.4 6 8 1.5Z" fill="currentColor"/></svg>
+            Ask IR
+          </button>
+          <a class="hc-btn hc-btn-ghost" href="/happyco/disclosures/q3-2026-earnings-release">
+            Read the Q3 release
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+        <p class="hc-hero-meta">Latest release: {shortDate(quarterlyHighlights.releasedOn)} · 8-K</p>
+      </div>
+
+      <div class="hc-hero-visual">
+        <div class="hc-sun" aria-hidden="true">
+          <svg viewBox="0 0 200 200" fill="none">
+            <circle cx="68" cy="78" r="11" fill="#D6401C"/>
+            <circle cx="132" cy="78" r="11" fill="#D6401C"/>
+            <path d="M54 112c11 27 81 27 92 0" stroke="#D6401C" stroke-width="13" stroke-linecap="round"/>
+            <circle cx="36" cy="108" r="9" fill="#F0552F" opacity="0.45"/>
+            <circle cx="164" cy="108" r="9" fill="#F0552F" opacity="0.45"/>
+          </svg>
+        </div>
+        <span class="hc-sticker">Est. 2012 · Austin, TX</span>
+        <div class="hc-q3-card">
+          <div class="hc-q3-head">
+            <span>Q3 2026 at a glance</span>
+            <span class="hc-chip">Quarter ended Sep 30, 2026</span>
+          </div>
+          <dl class="hc-stat-grid">
+            {quarterlyHighlights.items.map((item) => (
+              <div class="hc-stat">
+                <dt>{item.label}</dt>
+                <dd>{item.value} <small>{item.note}</small></dd>
+              </div>
+            ))}
+          </dl>
+          <a class="hc-card-link" href="/happyco/disclosures/q3-2026-earnings-release">
+            Read the full release
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.75 4.5h5.75v5.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hc-section" id="news">
+    <div class="hc-wrap">
+      <div class="hc-section-head">
+        <div>
+          <p class="hc-kicker">Newsroom</p>
+          <h2 class="hc-h2">Latest news</h2>
+        </div>
+        <a class="hc-link-more" href="#filings">
+          All filings
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+      <div class="hc-news">
+        {news.map((item) => (
+          <a class="hc-news-item" href={`/happyco/disclosures/${item.sourceId}`}>
+            <span class="hc-news-meta">
+              <time datetime={item.date}>{shortDate(item.date)}</time>
+              <span class="hc-tag">{item.tag}</span>
+            </span>
+            <span class="hc-news-title">{item.title}</span>
+            <svg class="hc-news-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.75 4.5h5.75v5.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="hc-section hc-section-tint" id="financials">
+    <div class="hc-wrap">
+      <div class="hc-section-head">
+        <div>
+          <p class="hc-kicker">Financials</p>
+          <h2 class="hc-h2">The quarter in numbers.</h2>
+        </div>
+        <a class="hc-link-more" href="/happyco/disclosures/q3-2026-10q">
+          Q3 2026 Form 10-Q
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.75 4.5h5.75v5.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+
+      <div class="hc-fin-grid">
+        <article class="hc-panel">
+          <div class="hc-panel-head">
+            <h3>Income statement highlights</h3>
+            <span class="hc-chip hc-chip-plain">USD millions except per share</span>
+          </div>
+          <div class="hc-table-scroll">
+            <table class="hc-table">
+              <thead>
+                <tr>
+                  <th scope="col">Three months ended September 30</th>
+                  <th scope="col">Q3 2026</th>
+                  <th scope="col">Q3 2025</th>
+                  <th scope="col">Change</th>
+                </tr>
+              </thead>
+              <tbody>
+                {incomeRows.map((row) => (
+                  <tr>
+                    <td>{row.label}</td>
+                    <td>{row.cur}</td>
+                    <td>{row.prior}</td>
+                    <td class="hc-pos">{row.change}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p class="hc-table-note">
+            Prepared from the Q3 2026 earnings release and Form 10-Q. Gross margin change is shown in basis points.
+            Illustrative data for a fictional company.
+          </p>
+        </article>
+
+        <div class="hc-fin-side">
+          <article class="hc-panel">
+            <div class="hc-panel-head">
+              <h3>Segments</h3>
+              <span class="hc-chip hc-chip-plain">Q3 2026 net sales</span>
+            </div>
+            <div class="hc-seg-list">
+              {segments.map((segment) => (
+                <div class="hc-seg-row">
+                  <span class="hc-seg-name">{segment.name}</span>
+                  <span class="hc-seg-value">{money(segment.netSales)}</span>
+                  <span class="hc-seg-meta">
+                    <span class="hc-seg-bar"><span class="hc-seg-fill" style={`width: ${segment.share.toFixed(1)}%`}></span></span>
+                    <span class="hc-seg-growth">+{segment.growthPct?.toFixed(1)}% YoY</span>
+                  </span>
+                </div>
+              ))}
+            </div>
+            <p class="hc-table-note">Bar width shows each segment's share of consolidated Q3 2026 net sales.</p>
+          </article>
+
+          <article class="hc-panel">
+            <div class="hc-panel-head">
+              <h3>Balance sheet &amp; cash</h3>
+              <span class="hc-chip hc-chip-plain">Sep 30, 2026</span>
+            </div>
+            <div class="hc-mini-grid">
+              {balanceStats.map((stat) => (
+                <div class="hc-mini">
+                  <span>{stat.label}</span>
+                  <strong>{stat.value}</strong>
+                </div>
+              ))}
+            </div>
+            <p class="hc-table-note">Free cash flow is for the nine months ended September 30, 2026.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hc-section" id="guidance">
+    <div class="hc-wrap">
+      <div class="hc-guidance-grid">
+        <article class="hc-guidance-card">
+          <div class="hc-guidance-top">
+            <p class="hc-kicker">FY 2026 outlook</p>
+            <span class="hc-guide-status">{GUIDANCE.status}</span>
+          </div>
+          <h2 class="hc-h2">Full-year 2026 guidance.</h2>
+          <p class="hc-lede">
+            Happy Co narrowed and raised the low end of its full-year 2026 outlook on October 28, 2026, reflecting
+            continued net sales growth and gross margin expansion.
+          </p>
+          <dl class="hc-guide-list">
+            {GUIDANCE.metrics.map((metric) => (
+              <div class="hc-guide-row">
+                <dt>{metric.metric}</dt>
+                <dd>
+                  {metric.range}
+                  <small>Prior outlook: {metric.priorRange}</small>
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <div class="hc-guide-foot">
+            <a class="hc-btn hc-btn-cream hc-btn-sm" href="/happyco/disclosures/q3-2026-earnings-release">
+              Read the guidance in the Q3 release
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <span class="hc-mono">As of {shortDate(GUIDANCE.asOf)}</span>
+          </div>
+        </article>
+
+        <aside class="hc-panel hc-history">
+          <h3>How the outlook moved</h3>
+          <ol class="hc-timeline">
+            {GUIDANCE_HISTORY.map((entry) => (
+              <li>
+                <time datetime={entry.date}>{shortDate(entry.date)}</time>
+                <a href={`/happyco/disclosures/${entry.sourceId}`}>{entry.label}</a>
+                <p>
+                  <strong>Net sales</strong> {entry.netSales}<br />
+                  <strong>Adj. EBITDA</strong> {entry.adjustedEBITDA}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="hc-section hc-section-tint" id="events">
+    <div class="hc-wrap">
+      <div class="hc-section-head">
+        <div>
+          <p class="hc-kicker">IR calendar</p>
+          <h2 class="hc-h2">Events and webcasts</h2>
+        </div>
+      </div>
+      <div class="hc-events-grid">
+        <div>
+          <h3 class="hc-sub">Upcoming</h3>
+          <div class="hc-event-list">
+            {upcomingEvents.map((event) => (
+              <article class="hc-event">
+                <div class="hc-event-date">
+                  <strong>{dayNumber(event.date)}</strong>
+                  <span>{monthYear(event.date)}</span>
+                </div>
+                <div class="hc-event-body">
+                  <span class="hc-tag">{event.type}</span>
+                  <h4>{event.title}</h4>
+                  {event.time && <p class="hc-event-time">{event.time}</p>}
+                  <p>{event.detail}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+        <div>
+          <h3 class="hc-sub">Recent</h3>
+          {pastEvents.map((event) => (
+            <article class="hc-event-past">
+              <time datetime={event.date}>{shortDate(event.date)}</time>
+              <div>
+                <h4>{event.title}</h4>
+                <p>{event.detail}</p>
+              </div>
+            </article>
+          ))}
+          <div class="hc-help-card">
+            <h4>Have a question about the quarter?</h4>
+            <p>Ask our IR assistant about results, guidance or anything in the filings. It answers from published materials and cites its sources.</p>
+            <div class="hc-help-actions">
+              <button class="hc-btn hc-btn-cream hc-btn-sm" type="button" data-ir-chat-open data-ir-chat-target="#ir-chat" aria-controls="ir-chat" aria-expanded="false">
+                Ask IR
+              </button>
+              <a class="hc-btn hc-btn-dark hc-btn-sm" href={`mailto:${company.irContact.email}`}>Email IR</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hc-section" id="filings">
+    <div class="hc-wrap">
+      <div class="hc-section-head">
+        <div>
+          <p class="hc-kicker">SEC filings and documents</p>
+          <h2 class="hc-h2">Filings</h2>
+        </div>
+        <span class="hc-chip hc-chip-plain">Illustrative documents</span>
+      </div>
+      <div class="hc-table-scroll">
+        <table class="hc-table hc-table-filings">
+          <thead>
+            <tr>
+              <th scope="col">Form</th>
+              <th scope="col">Filed</th>
+              <th scope="col">Document</th>
+              <th scope="col"><span class="sr-only">Open</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            {documents.map((doc) => (
+              <tr>
+                <td><span class="hc-badge" data-badge={doc.badge}>{doc.badge}</span></td>
+                <td class="hc-filing-date">{shortDate(doc.filedOn)}</td>
+                <td>
+                  <a class="hc-filing-link" href={`/happyco/disclosures/${doc.sourceId}`}>{doc.title}</a>
+                  <span class="hc-filing-form">{doc.form}</span>
+                </td>
+                <td class="hc-cell-arrow">
+                  <a href={`/happyco/disclosures/${doc.sourceId}`} aria-label={`Open ${doc.title}`}>
+                    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.75 4.5h5.75v5.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="hc-section hc-section-tint" id="stock">
+    <div class="hc-wrap hc-stock-grid">
+      <div>
+        <p class="hc-kicker">Share information</p>
+        <h2 class="hc-h2">HAPY at a glance.</h2>
+        <p class="hc-lede">
+          Happy Co common stock trades on the New York Stock Exchange. Every quote on this page is a synthetic,
+          illustrative figure for the demo.
+        </p>
+        <dl class="hc-stock-stats">
+          <div>
+            <dt>Market cap</dt>
+            <dd>{money(snap.marketCap)}</dd>
+          </div>
+          <div>
+            <dt>Average daily volume</dt>
+            <dd>{snap.avgDailyVolume.toFixed(1)}M shares</dd>
+          </div>
+          <div>
+            <dt>Year to date return</dt>
+            <dd>+{snap.ytdReturnPct.toFixed(1)}%</dd>
+          </div>
+          <div>
+            <dt>One year return</dt>
+            <dd>+{snap.oneYearReturnPct.toFixed(1)}%</dd>
+          </div>
+          <div>
+            <dt>Shares outstanding</dt>
+            <dd>{snap.sharesOutstanding.toFixed(1)}M</dd>
+          </div>
+          <div>
+            <dt>52-week range</dt>
+            <dd>${snap.week52Low.toFixed(2)} – ${snap.week52High.toFixed(2)}</dd>
+          </div>
+        </dl>
+      </div>
+
+      <article class="hc-quote-card">
+        <div class="hc-quote-top">
+          <span class="hc-quote-sym">NYSE: HAPY</span>
+          <span class="hc-chip hc-chip-plain">Illustrative</span>
+        </div>
+        <p class="hc-quote-price">${snap.price.toFixed(2)}</p>
+        <p class="hc-quote-change hc-up">▲ +${snap.change.toFixed(2)} (+{snap.changePct.toFixed(2)}%) today</p>
+
+        <div class="hc-range">
+          <div class="hc-range-labels">
+            <span>${snap.week52Low.toFixed(2)}</span>
+            <span>52-week range</span>
+            <span>${snap.week52High.toFixed(2)}</span>
+          </div>
+          <div class="hc-range-track" aria-hidden="true">
+            <span class="hc-range-dot" style={`left: ${rangePos.toFixed(1)}%`}></span>
+          </div>
+        </div>
+
+        <div class="hc-quote-grid">
+          <div><span>As of</span><strong>{shortDate(snap.asOf)}</strong></div>
+          <div><span>Previous close</span><strong>{priorClose}</strong></div>
+          <div><span>Market cap</span><strong>${snap.marketCap.toLocaleString('en-US')}M</strong></div>
+          <div><span>Avg. daily volume</span><strong>{snap.avgDailyVolume.toFixed(1)}M shares</strong></div>
+        </div>
+        <p class="hc-quote-note">{snap.note}</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="hc-section" id="contact">
+    <div class="hc-wrap">
+      <div class="hc-contact">
+        <div>
+          <p class="hc-kicker">Contact</p>
+          <h2 class="hc-h2">Talk to Investor Relations.</h2>
+          <p class="hc-lede">
+            For questions about our results, filings or share information, reach the IR team directly. For quick
+            answers from the filings, ask the IR assistant.
+          </p>
+          <div class="hc-contact-list">
+            <div>
+              <span>Email</span>
+              <a href={`mailto:${company.irContact.email}`}>{company.irContact.email}</a>
+            </div>
+            <div>
+              <span>Phone</span>
+              <a href={`tel:${company.irContact.phone.replace(/[^+\d]/g, '')}`}>{company.irContact.phone}</a>
+            </div>
+            <div>
+              <span>Address</span>
+              {company.irContact.address}
+            </div>
+          </div>
+        </div>
+        <div class="hc-contact-card">
+          <h3>Ask the filings first.</h3>
+          <p>
+            The Happy Co IR assistant answers from our published disclosures and shows the source under every
+            answer. It does not give investment advice.
+          </p>
+          <div class="hc-contact-actions">
+            <button class="hc-btn hc-btn-primary" type="button" data-ir-chat-open data-ir-chat-target="#ir-chat" aria-controls="ir-chat" aria-expanded="false">
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5 9.6 6 14 7.6 9.6 9.2 8 13.7 6.4 9.2 2 7.6 6.4 6 8 1.5Z" fill="currentColor"/></svg>
+              Ask IR
+            </button>
+            <a class="hc-btn hc-btn-ghost" href="/happyco/disclosures/q3-2026-earnings-release">Latest release</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</HappyCoLayout>

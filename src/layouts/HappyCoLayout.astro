@@ -1,0 +1,218 @@
+---
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/fraunces/wght-italic.css';
+import '@fontsource-variable/dm-sans';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '../styles/base.css';
+import '../styles/happyco.css';
+import { site, demo } from '../config/site';
+import { company } from '../data/happyco/company';
+import { stockSnapshot } from '../data/happyco/stock';
+import { documents } from '../lib/happyco/kb';
+import { longDate } from '../lib/happyco/format';
+import {
+  SYSTEM_PROMPT,
+  CHAT_GUARDS,
+  TOOL_LABELS,
+  HAPPYCO_SUGGESTIONS,
+} from '../lib/happyco/prompt';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = `${company.name} investor relations: results, guidance, filings, events and share information. A fictional company for the InvestorBot demo.`,
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, site.siteUrl).href;
+const snap = stockSnapshot;
+const price = `$${snap.price.toFixed(2)}`;
+const changeSign = snap.change >= 0 ? '+' : '-';
+const changeText = `${changeSign}$${Math.abs(snap.change).toFixed(2)} (${changeSign}${Math.abs(snap.changePct).toFixed(2)}%)`;
+const asOf = longDate(snap.asOf);
+const marketCap = `$${(snap.marketCap / 1000).toFixed(2)} billion`;
+const recentDocs = documents.slice(0, 3);
+
+const suggestions = JSON.stringify(HAPPYCO_SUGGESTIONS);
+const toolLabels = JSON.stringify(TOOL_LABELS);
+const guards = JSON.stringify(CHAT_GUARDS);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#FFF4DF" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <script is:inline defer src="/vendor/tensorpass/aiconnect-elements.js"></script>
+  </head>
+  <body class="hc">
+    <div class="hc-ribbon" role="note">
+      <strong>LIVE DEMO</strong> · Happy Co (NYSE: HAPY) is a fictional company. All filings, figures and events are illustrative.
+    </div>
+
+    <header class="hc-header">
+      <div class="hc-wrap hc-header-inner">
+        <a class="hc-brand" href="/happyco" aria-label="Happy Co Investor Relations home">
+          <span class="hc-brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none">
+              <circle cx="24" cy="24" r="21" stroke="currentColor" stroke-width="3.4"/>
+              <circle cx="17" cy="20.5" r="2.7" fill="currentColor"/>
+              <circle cx="31" cy="20.5" r="2.7" fill="currentColor"/>
+              <path d="M14.5 27.5c3.6 5.8 15.4 5.8 19 0" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="hc-brand-name">Happy Co</span>
+          <span class="hc-brand-tag">NYSE: HAPY</span>
+        </a>
+
+        <nav class="hc-nav" aria-label="Investor relations">
+          <a href="/happyco/#news">News</a>
+          <a href="/happyco/#financials">Financials</a>
+          <a href="/happyco/#filings">Filings</a>
+          <a href="/happyco/#events">Events</a>
+          <a href="/happyco/#stock">Stock</a>
+          <a href="/happyco/#contact">Contact</a>
+        </nav>
+
+        <button
+          class="hc-ask"
+          type="button"
+          data-ir-chat-open
+          data-ir-chat-target="#ir-chat"
+          aria-controls="ir-chat"
+          aria-expanded="false"
+        >
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 1.5 9.6 6 14 7.6 9.6 9.2 8 13.7 6.4 9.2 2 7.6 6.4 6 8 1.5Z" fill="currentColor"/>
+          </svg>
+          Ask IR
+        </button>
+      </div>
+    </header>
+
+    <div class="hc-ticker" role="note" aria-label="Illustrative share price">
+      <div class="hc-wrap hc-ticker-inner">
+        <div class="hc-ticker-quote">
+          <span class="hc-ticker-sym">NYSE: HAPY</span>
+          <span class="hc-ticker-price">{price}</span>
+          <span class="hc-up">▲ {changeText}</span>
+        </div>
+        <span class="hc-ticker-note">As of {asOf} · Market cap {marketCap} · Illustrative quote</span>
+      </div>
+    </div>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="hc-footer">
+      <div class="hc-wrap">
+        <div class="hc-footer-grid">
+          <div class="hc-footer-brand">
+            <a class="hc-brand" href="/happyco" aria-label="Happy Co Investor Relations home">
+              <span class="hc-brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none">
+                  <circle cx="24" cy="24" r="21" stroke="currentColor" stroke-width="3.4"/>
+                  <circle cx="17" cy="20.5" r="2.7" fill="currentColor"/>
+                  <circle cx="31" cy="20.5" r="2.7" fill="currentColor"/>
+                  <path d="M14.5 27.5c3.6 5.8 15.4 5.8 19 0" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span class="hc-brand-name">Happy Co</span>
+            </a>
+            <p class="hc-footer-about">
+              Feel-good drinks and snacks, made for everyday moments. {company.employees.toLocaleString('en-US')} people
+              across {company.headquarters} and beyond.
+            </p>
+          </div>
+          <div>
+            <h3>Investor Relations</h3>
+            <ul>
+              <li><a href="/happyco/#news">News</a></li>
+              <li><a href="/happyco/#financials">Financials</a></li>
+              <li><a href="/happyco/#filings">Filings</a></li>
+              <li><a href="/happyco/#events">Events</a></li>
+              <li><a href="/happyco/#stock">Stock</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Latest filings</h3>
+            <ul>
+              {recentDocs.map((doc) => (
+                <li><a href={`/happyco/disclosures/${doc.sourceId}`}>{doc.title}</a></li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3>This demo</h3>
+            <ul>
+              <li><a href="/">InvestorBot</a></li>
+              <li><a href="/#how-it-works">How it works</a></li>
+              <li><a href="/#pricing">Pricing</a></li>
+              <li><a href="/happyco/disclosures/q3-2026-earnings-release">Q3 2026 release</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="hc-footer-bottom">
+          <span>© 2026 {company.legalName}. <strong>A fictional company</strong> built to demonstrate InvestorBot.</span>
+          <span>AI assistant powered by TensorPass AI Connect · Built with InvestorBot</span>
+        </div>
+      </div>
+    </footer>
+
+    <aiconnect-chat
+      id="ir-chat"
+      variant="popup"
+      hide-launcher
+      mcp={demo.mcpPath}
+      site-key={site.tensorpassSiteKey || undefined}
+      heading="Ask Happy Co IR"
+      intro="Ask about our results, guidance or filings. Answers come from Happy Co's published materials and cite their source."
+      placeholder="Ask about Q3 2026 results, guidance or dividends..."
+      suggestions={suggestions}
+      tool-labels={toolLabels}
+      system={SYSTEM_PROMPT}
+      guards={guards}
+      locale="en"
+    ></aiconnect-chat>
+
+    <button
+      class="hc-fab"
+      type="button"
+      data-ir-chat-open
+      data-ir-chat-target="#ir-chat"
+      aria-controls="ir-chat"
+      aria-expanded="false"
+    >
+      <span class="hc-fab-icon" aria-hidden="true">
+        <svg viewBox="0 0 20 20" fill="none">
+          <path d="M10 2 11.9 7.1 17 9 11.9 10.9 10 16 8.1 10.9 3 9 8.1 7.1 10 2Z" fill="currentColor"/>
+          <path d="M16 13.2 16.8 15.2 18.8 16 16.8 16.8 16 18.8 15.2 16.8 13.2 16 15.2 15.2 16 13.2Z" fill="currentColor" opacity="0.75"/>
+        </svg>
+      </span>
+      <span class="hc-fab-copy">
+        <strong class="hc-fab-on">Ask IR</strong>
+        <strong class="hc-fab-off">Close</strong>
+        <small>AI assistant</small>
+      </span>
+    </button>
+
+    <script>
+      import { initIrChat } from '../scripts/ir-chat';
+      initIrChat();
+    </script>
+  </body>
+</html>

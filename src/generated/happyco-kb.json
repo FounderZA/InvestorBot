@@ -1,0 +1,980 @@
+{
+  "generatedAt": "2026-12-29T15:53:57.087Z",
+  "company": "Happy Co",
+  "documents": [
+    {
+      "sourceId": "q3-2026-10q",
+      "title": "Quarterly Report on Form 10-Q for the Quarter Ended September 30, 2026",
+      "badge": "10-Q",
+      "form": "Form 10-Q",
+      "filedOn": "2026-10-29",
+      "urlPath": "/happyco/disclosures/q3-2026-10q",
+      "summary": "Happy Co’s quarterly report, including management’s discussion of third-quarter results, liquidity, share repurchases, risk factor updates and legal proceedings.",
+      "sections": [
+        {
+          "anchor": "",
+          "heading": "Quarterly Report on Form 10-Q for the Quarter Ended September 30, 2026",
+          "level": 0
+        },
+        {
+          "anchor": "managements-discussion-and-analysis",
+          "heading": "Management’s discussion and analysis",
+          "level": 2
+        },
+        {
+          "anchor": "liquidity-and-capital-resources",
+          "heading": "Liquidity and capital resources",
+          "level": 2
+        },
+        {
+          "anchor": "risk-factor-updates",
+          "heading": "Risk factor updates",
+          "level": 2
+        },
+        {
+          "anchor": "legal-proceedings",
+          "heading": "Legal proceedings",
+          "level": 2
+        },
+        {
+          "anchor": "share-repurchases",
+          "heading": "Share repurchases",
+          "level": 2
+        },
+        {
+          "anchor": "subsequent-events",
+          "heading": "Subsequent events",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "sourceId": "q3-2026-earnings-release",
+      "title": "Happy Co Reports Third Quarter 2026 Results",
+      "badge": "8-K",
+      "form": "Earnings Release (furnished on Form 8-K)",
+      "filedOn": "2026-10-28",
+      "urlPath": "/happyco/disclosures/q3-2026-earnings-release",
+      "summary": "Third quarter net sales grew 16.8% to $256.3 million, gross margin reached 56.8%, and Happy Co narrowed and raised the low end of its full-year 2026 outlook.",
+      "sections": [
+        {
+          "anchor": "",
+          "heading": "Happy Co Reports Third Quarter 2026 Results",
+          "level": 0
+        },
+        {
+          "anchor": "third-quarter-2026-results",
+          "heading": "Third quarter 2026 results",
+          "level": 2
+        },
+        {
+          "anchor": "management-commentary",
+          "heading": "Management commentary",
+          "level": 2
+        },
+        {
+          "anchor": "segment-results",
+          "heading": "Segment results",
+          "level": 2
+        },
+        {
+          "anchor": "balance-sheet-and-cash-flow",
+          "heading": "Balance sheet and cash flow",
+          "level": 2
+        },
+        {
+          "anchor": "full-year-2026-outlook",
+          "heading": "Full year 2026 outlook",
+          "level": 2
+        },
+        {
+          "anchor": "conference-call-details",
+          "heading": "Conference call details",
+          "level": 2
+        },
+        {
+          "anchor": "about-happy-co",
+          "heading": "About Happy Co",
+          "level": 2
+        },
+        {
+          "anchor": "forward-looking-statements-and-non-gaap-measures",
+          "heading": "Forward-looking statements and non-GAAP measures",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "sourceId": "news-sunny-oat-launch",
+      "title": "Happy Co Launches Sunny Oat Cold Brew",
+      "badge": "News",
+      "form": "News Release",
+      "filedOn": "2026-09-22",
+      "urlPath": "/happyco/disclosures/news-sunny-oat-launch",
+      "summary": "Happy Co introduced Sunny Oat Cold Brew, a ready-to-drink oat cold brew rolling out to approximately 12,000 retail doors in the fourth quarter of 2026, supported by an $8 million marketing campaign.",
+      "sections": [
+        {
+          "anchor": "",
+          "heading": "Happy Co Launches Sunny Oat Cold Brew",
+          "level": 0
+        },
+        {
+          "anchor": "about-happy-co",
+          "heading": "About Happy Co",
+          "level": 2
+        },
+        {
+          "anchor": "forward-looking-statements",
+          "heading": "Forward-looking statements",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "sourceId": "8-k-cfo-transition",
+      "title": "Happy Co Announces Chief Financial Officer Transition",
+      "badge": "8-K",
+      "form": "Form 8-K (Item 5.02)",
+      "filedOn": "2026-09-08",
+      "urlPath": "/happyco/disclosures/8-k-cfo-transition",
+      "summary": "Daniel Okafor was appointed Chief Financial Officer effective October 1, 2026, succeeding Elena Ruiz, who retired effective September 30, 2026.",
+      "sections": [
+        {
+          "anchor": "",
+          "heading": "Happy Co Announces Chief Financial Officer Transition",
+          "level": 0
+        },
+        {
+          "anchor": "appointment-of-daniel-okafor",
+          "heading": "Appointment of Daniel Okafor",
+          "level": 2
+        },
+        {
+          "anchor": "retirement-of-elena-ruiz",
+          "heading": "Retirement of Elena Ruiz",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "sourceId": "q2-2026-earnings-release",
+      "title": "Happy Co Reports Second Quarter 2026 Results",
+      "badge": "8-K",
+      "form": "Earnings Release (furnished on Form 8-K)",
+      "filedOn": "2026-07-29",
+      "urlPath": "/happyco/disclosures/q2-2026-earnings-release",
+      "summary": "Second quarter net sales grew 15.9% to $241.2 million; Happy Co raised its full-year 2026 outlook for net sales, adjusted EBITDA and adjusted EPS.",
+      "sections": [
+        {
+          "anchor": "",
+          "heading": "Happy Co Reports Second Quarter 2026 Results",
+          "level": 0
+        },
+        {
+          "anchor": "second-quarter-2026-results",
+          "heading": "Second quarter 2026 results",
+          "level": 2
+        },
+        {
+          "anchor": "management-commentary",
+          "heading": "Management commentary",
+          "level": 2
+        },
+        {
+          "anchor": "full-year-2026-outlook",
+          "heading": "Full year 2026 outlook",
+          "level": 2
+        },
+        {
+          "anchor": "about-happy-co",
+          "heading": "About Happy Co",
+          "level": 2
+        },
+        {
+          "anchor": "forward-looking-statements-and-non-gaap-measures",
+          "heading": "Forward-looking statements and non-GAAP measures",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "sourceId": "2026-proxy-summary",
+      "title": "2026 Proxy Statement Summary",
+      "badge": "Proxy",
+      "form": "Proxy Statement Summary (DEF 14A)",
+      "filedOn": "2026-04-02",
+      "urlPath": "/happyco/disclosures/2026-proxy-summary",
+      "summary": "Summary of Happy Co’s 2026 annual meeting, board composition and committees, executive compensation, say-on-pay results, equity ownership and governance practices.",
+      "sections": [
+        {
+          "anchor": "",
+          "heading": "2026 Proxy Statement Summary",
+          "level": 0
+        },
+        {
+          "anchor": "annual-meeting-and-voting",
+          "heading": "Annual meeting and voting",
+          "level": 2
+        },
+        {
+          "anchor": "board-of-directors",
+          "heading": "Board of directors",
+          "level": 2
+        },
+        {
+          "anchor": "corporate-governance",
+          "heading": "Corporate governance",
+          "level": 2
+        },
+        {
+          "anchor": "executive-compensation",
+          "heading": "Executive compensation",
+          "level": 2
+        },
+        {
+          "anchor": "equity-ownership",
+          "heading": "Equity ownership",
+          "level": 2
+        },
+        {
+          "anchor": "stockholder-engagement",
+          "heading": "Stockholder engagement",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "sourceId": "fy-2025-10k",
+      "title": "Annual Report on Form 10-K for Fiscal Year 2025",
+      "badge": "10-K",
+      "form": "Form 10-K",
+      "filedOn": "2026-02-18",
+      "urlPath": "/happyco/disclosures/fy-2025-10k",
+      "summary": "Happy Co’s annual report: business overview, segments, fiscal 2025 results, liquidity, risk factors, properties and governance.",
+      "sections": [
+        {
+          "anchor": "",
+          "heading": "Annual Report on Form 10-K for Fiscal Year 2025",
+          "level": 0
+        },
+        {
+          "anchor": "business-overview",
+          "heading": "Business overview",
+          "level": 2
+        },
+        {
+          "anchor": "fiscal-2025-results",
+          "heading": "Fiscal 2025 results",
+          "level": 2
+        },
+        {
+          "anchor": "segment-results",
+          "heading": "Segment results",
+          "level": 2
+        },
+        {
+          "anchor": "liquidity-and-capital-resources",
+          "heading": "Liquidity and capital resources",
+          "level": 2
+        },
+        {
+          "anchor": "risk-factors",
+          "heading": "Risk factors",
+          "level": 2
+        },
+        {
+          "anchor": "properties",
+          "heading": "Properties",
+          "level": 2
+        },
+        {
+          "anchor": "legal-proceedings",
+          "heading": "Legal proceedings",
+          "level": 2
+        },
+        {
+          "anchor": "governance",
+          "heading": "Governance",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "sourceId": "q4-2025-earnings-release",
+      "title": "Happy Co Reports Fourth Quarter and Full Year 2025 Results",
+      "badge": "8-K",
+      "form": "Earnings Release (furnished on Form 8-K)",
+      "filedOn": "2026-02-18",
+      "urlPath": "/happyco/disclosures/q4-2025-earnings-release",
+      "summary": "Fourth quarter net sales grew 13.9% to $192.8 million and full-year net sales grew 15.3% to $812.6 million; Happy Co introduced its fiscal year 2026 outlook and a $100 million share repurchase authorization.",
+      "sections": [
+        {
+          "anchor": "",
+          "heading": "Happy Co Reports Fourth Quarter and Full Year 2025 Results",
+          "level": 0
+        },
+        {
+          "anchor": "fourth-quarter-2025-results",
+          "heading": "Fourth quarter 2025 results",
+          "level": 2
+        },
+        {
+          "anchor": "full-year-2025-results",
+          "heading": "Full year 2025 results",
+          "level": 2
+        },
+        {
+          "anchor": "capital-allocation",
+          "heading": "Capital allocation",
+          "level": 2
+        },
+        {
+          "anchor": "fiscal-year-2026-outlook",
+          "heading": "Fiscal year 2026 outlook",
+          "level": 2
+        },
+        {
+          "anchor": "conference-call-details",
+          "heading": "Conference call details",
+          "level": 2
+        },
+        {
+          "anchor": "about-happy-co",
+          "heading": "About Happy Co",
+          "level": 2
+        },
+        {
+          "anchor": "forward-looking-statements-and-non-gaap-measures",
+          "heading": "Forward-looking statements and non-GAAP measures",
+          "level": 2
+        }
+      ]
+    }
+  ],
+  "passages": [
+    {
+      "id": "q3-2026-10q#overview",
+      "sourceId": "q3-2026-10q",
+      "title": "Quarterly Report on Form 10-Q for the Quarter Ended September 30, 2026",
+      "badge": "10-Q",
+      "form": "Form 10-Q",
+      "filedOn": "2026-10-29",
+      "urlPath": "/happyco/disclosures/q3-2026-10q",
+      "section": "Quarterly Report on Form 10-Q for the Quarter Ended September 30, 2026",
+      "anchor": "",
+      "text": "This summary describes Happy Co’s Quarterly Report on Form 10-Q for the quarterly period ended September 30, 2026, filed with the Securities and Exchange Commission on October 29, 2026. Dollar amounts are in millions except per-share data."
+    },
+    {
+      "id": "q3-2026-10q#managements-discussion-and-analysis",
+      "sourceId": "q3-2026-10q",
+      "title": "Quarterly Report on Form 10-Q for the Quarter Ended September 30, 2026",
+      "badge": "10-Q",
+      "form": "Form 10-Q",
+      "filedOn": "2026-10-29",
+      "urlPath": "/happyco/disclosures/q3-2026-10q",
+      "section": "Management’s discussion and analysis",
+      "anchor": "managements-discussion-and-analysis",
+      "text": "Net sales for the third quarter of 2026 were $256.3 million, an increase of 16.8% from $219.4 million in the third quarter of 2025. Volume contributed approximately 12.9 percentage points of growth and price and mix contributed approximately 3.9 percentage points. Retail doors reached 42,000 at the end of the quarter, and active members rose to 2.40 million.\n\nCost of sales was $110.7 million, or 43.2% of net sales, compared with $97.0 million, or 44.2% of net sales, in the prior-year quarter. Gross margin was 56.8%, up 100 basis points, driven by lower aluminum and carton costs and a higher share of direct-to-consumer and snack sales.\n\nSelling, general and administrative expenses and marketing expenses together were $116.3 million, compared with $101.9 million a year ago, reflecting planned marketing investments for the Sunny Oat Cold Brew launch and higher performance-based compensation.\n\nOperating income was $29.3 million. Net interest and other income was $1.4 million. The effective tax rate for the quarter was 40.1%, compared with 33.0% in the prior-year quarter. The increase was primarily due to stock-based compensation shortfalls and nondeductible expenses."
+    },
+    {
+      "id": "q3-2026-10q#liquidity-and-capital-resources",
+      "sourceId": "q3-2026-10q",
+      "title": "Quarterly Report on Form 10-Q for the Quarter Ended September 30, 2026",
+      "badge": "10-Q",
+      "form": "Form 10-Q",
+      "filedOn": "2026-10-29",
+      "urlPath": "/happyco/disclosures/q3-2026-10q",
+      "section": "Liquidity and capital resources",
+      "anchor": "liquidity-and-capital-resources",
+      "text": "Cash and cash equivalents were $214.6 million and short-term investments were $60.0 million as of September 30, 2026. Total liquidity, including $150.0 million available under the company’s revolving credit facility, was $424.6 million. There were no borrowings outstanding under the revolving credit facility.\n\nNet cash provided by operating activities for the nine months ended September 30, 2026 was $92.4 million. Capital expenditures were $28.1 million. Free cash flow, a non-GAAP measure defined as operating cash flow less capital expenditures, was $64.3 million.\n\nDuring the nine months ended September 30, 2026, the company repurchased 0.6 million shares of common stock for $13.7 million. As of September 30, 2026, $38.4 million remained available under the $100 million repurchase program authorized by the board of directors on February 18, 2026. The company did not pay cash dividends during the period and does not expect to pay cash dividends in the foreseeable future. It intends to retain future earnings to finance growth.\n\nThe company expects capital expenditures of approximately $40 million for the full year 2026, primarily for capacity expansion at its Reno, Nevada facility and for digital and data infrastructure."
+    },
+    {
+      "id": "q3-2026-10q#risk-factor-updates",
+      "sourceId": "q3-2026-10q",
+      "title": "Quarterly Report on Form 10-Q for the Quarter Ended September 30, 2026",
+      "badge": "10-Q",
+      "form": "Form 10-Q",
+      "filedOn": "2026-10-29",
+      "urlPath": "/happyco/disclosures/q3-2026-10q",
+      "section": "Risk factor updates",
+      "anchor": "risk-factor-updates",
+      "text": "The risk factors described in Part I, Item 1A of the company’s Annual Report on Form 10-K for fiscal year 2025 remain applicable. The company has updated those risk factors to add the following considerations: Tariffs, freight rates and foreign exchange movements could increase landed costs for ingredients and packaging sourced outside the United States. A significant portion of snack production depends on a single co-manufacturer in Reno, Nevada; disruption at that facility could reduce supply. The company’s international expansion depends on regulatory approvals and labeling requirements in each market."
+    },
+    {
+      "id": "q3-2026-10q#legal-proceedings",
+      "sourceId": "q3-2026-10q",
+      "title": "Quarterly Report on Form 10-Q for the Quarter Ended September 30, 2026",
+      "badge": "10-Q",
+      "form": "Form 10-Q",
+      "filedOn": "2026-10-29",
+      "urlPath": "/happyco/disclosures/q3-2026-10q",
+      "section": "Legal proceedings",
+      "anchor": "legal-proceedings",
+      "text": "The company is not a party to any material legal proceedings. The company is involved from time to time in routine matters incidental to its business."
+    },
+    {
+      "id": "q3-2026-10q#share-repurchases",
+      "sourceId": "q3-2026-10q",
+      "title": "Quarterly Report on Form 10-Q for the Quarter Ended September 30, 2026",
+      "badge": "10-Q",
+      "form": "Form 10-Q",
+      "filedOn": "2026-10-29",
+      "urlPath": "/happyco/disclosures/q3-2026-10q",
+      "section": "Share repurchases",
+      "anchor": "share-repurchases",
+      "text": "The following table summarizes repurchases of common stock during the quarter: July 2026: 0.1 million shares for $2.3 million. August 2026: 0.1 million shares for $2.6 million. September 2026: no repurchases. Total third quarter 2026: 0.2 million shares for $4.9 million."
+    },
+    {
+      "id": "q3-2026-10q#subsequent-events",
+      "sourceId": "q3-2026-10q",
+      "title": "Quarterly Report on Form 10-Q for the Quarter Ended September 30, 2026",
+      "badge": "10-Q",
+      "form": "Form 10-Q",
+      "filedOn": "2026-10-29",
+      "urlPath": "/happyco/disclosures/q3-2026-10q",
+      "section": "Subsequent events",
+      "anchor": "subsequent-events",
+      "text": "No material subsequent events were identified. As of September 30, 2026, there were 116.0 million shares of common stock outstanding and 1,450 full-time employees."
+    },
+    {
+      "id": "q3-2026-earnings-release#overview",
+      "sourceId": "q3-2026-earnings-release",
+      "title": "Happy Co Reports Third Quarter 2026 Results",
+      "badge": "8-K",
+      "form": "Earnings Release (furnished on Form 8-K)",
+      "filedOn": "2026-10-28",
+      "urlPath": "/happyco/disclosures/q3-2026-earnings-release",
+      "section": "Happy Co Reports Third Quarter 2026 Results",
+      "anchor": "",
+      "text": "AUSTIN, Texas — October 28, 2026 — Happy Co (NYSE: HAPY), the maker of feel-good everyday drinks and snacks, today announced financial results for the third quarter ended September 30, 2026."
+    },
+    {
+      "id": "q3-2026-earnings-release#third-quarter-2026-results",
+      "sourceId": "q3-2026-earnings-release",
+      "title": "Happy Co Reports Third Quarter 2026 Results",
+      "badge": "8-K",
+      "form": "Earnings Release (furnished on Form 8-K)",
+      "filedOn": "2026-10-28",
+      "urlPath": "/happyco/disclosures/q3-2026-earnings-release",
+      "section": "Third quarter 2026 results",
+      "anchor": "third-quarter-2026-results",
+      "text": "Net sales increased 16.8% to $256.3 million, compared with $219.4 million in the third quarter of 2025. Growth was driven by 42,000 retail doors, continued expansion of the direct-to-consumer business and new product launches.\n\nGross profit was $145.6 million, or 56.8% of net sales, compared with $122.4 million, or 55.8% of net sales, in the prior-year quarter. Gross margin expanded 100 basis points, reflecting lower packaging costs and a favorable mix toward snacks and direct-to-consumer sales.\n\nOperating income was $29.3 million, compared with $20.5 million a year ago. Net income was $18.4 million, compared with $14.2 million, and diluted earnings per share was $0.16, compared with $0.12. The effective tax rate in the quarter was 40.1%, compared with 33.0% in the third quarter of 2025, mainly due to stock-based compensation shortfalls.\n\nAdjusted EBITDA increased 26.2% to $41.0 million, or 16.0% of net sales, compared with $32.5 million, or 14.8% of net sales, in the prior-year quarter. Adjusted diluted earnings per share was $0.22, compared with $0.17. Adjusted EBITDA and adjusted diluted earnings per share are non-GAAP measures; reconciliations appear at the end of this release.\n\nActive members, the number of customers who purchased directly from Happy Co in the preceding twelve months, reached 2.40 million as of September 30, 2026, up from 1.82 million a year ago. Direct-to-consumer sales represented 31% of net sales in the quarter, compared with 29% a year ago.\n\nFor the nine months ended September 30, 2026, net sales increased 15.7% to $716.9 million. Net income was $52.9 million, or $0.44 per diluted share, compared with $52.0 million, or $0.44 per diluted share, in the prior-year period. The nine-month effective tax rate was 42.1%, compared with 25.8% in 2025, which limited net income growth. Adjusted EBITDA for the nine months was $112.7 million, compared with $94.4 million in the prior-year period, and adjusted diluted earnings per share was $0.62, compared with $0.49."
+    },
+    {
+      "id": "q3-2026-earnings-release#management-commentary",
+      "sourceId": "q3-2026-earnings-release",
+      "title": "Happy Co Reports Third Quarter 2026 Results",
+      "badge": "8-K",
+      "form": "Earnings Release (furnished on Form 8-K)",
+      "filedOn": "2026-10-28",
+      "urlPath": "/happyco/disclosures/q3-2026-earnings-release",
+      "section": "Management commentary",
+      "anchor": "management-commentary",
+      "text": "“Happy Co grew net sales 16.8% in the third quarter while expanding gross margin by 100 basis points,” said Maya Chen, Chief Executive Officer and Co-Founder. “Our retail partners continue to give our brands more space, our direct relationships with customers are deepening, and new products such as Sunny Oat Cold Brew are bringing new households into the Happy Co family. We are raising the low end of our full-year outlook while continuing to invest in the things that make this business durable.”\n\n“The quality of our growth improved again this quarter,” said Daniel Okafor, Chief Financial Officer. “We ended the quarter with $214.6 million of cash and $60.0 million of short-term investments against $150.0 million of long-term debt. We generated $92.4 million of operating cash flow in the first nine months of the year and returned $13.7 million to shareholders through share repurchases. We have no borrowings outstanding on our revolving credit facility.”"
+    },
+    {
+      "id": "q3-2026-earnings-release#segment-results",
+      "sourceId": "q3-2026-earnings-release",
+      "title": "Happy Co Reports Third Quarter 2026 Results",
+      "badge": "8-K",
+      "form": "Earnings Release (furnished on Form 8-K)",
+      "filedOn": "2026-10-28",
+      "urlPath": "/happyco/disclosures/q3-2026-earnings-release",
+      "section": "Segment results",
+      "anchor": "segment-results",
+      "text": "Beverages: Net sales of $142.8 million, up 15.2% from $124.0 million in the third quarter of 2025, driven by Happy Soda and Happy Daily. Snacks: Net sales of $81.5 million, up 17.9% from $69.1 million, led by popcorn and oat bites. International: Net sales of $32.0 million, up 21.7% from $26.3 million, with growth in Canada, the United Kingdom and Germany. International represented 12.5% of consolidated net sales."
+    },
+    {
+      "id": "q3-2026-earnings-release#balance-sheet-and-cash-flow",
+      "sourceId": "q3-2026-earnings-release",
+      "title": "Happy Co Reports Third Quarter 2026 Results",
+      "badge": "8-K",
+      "form": "Earnings Release (furnished on Form 8-K)",
+      "filedOn": "2026-10-28",
+      "urlPath": "/happyco/disclosures/q3-2026-earnings-release",
+      "section": "Balance sheet and cash flow",
+      "anchor": "balance-sheet-and-cash-flow",
+      "text": "As of September 30, 2026, Happy Co had $214.6 million of cash and cash equivalents, $60.0 million of short-term investments, and $150.0 million of long-term debt. Inventories were $112.4 million, compared with $101.3 million as of December 31, 2025.\n\nCash provided by operating activities for the nine months ended September 30, 2026 was $92.4 million. Capital expenditures were $28.1 million, and free cash flow was $64.3 million. During the quarter, Happy Co repurchased 0.2 million shares for $4.9 million. For the nine months, the company repurchased 0.6 million shares for $13.7 million, leaving $38.4 million available under the $100 million program authorized by the board on February 18, 2026.\n\nHappy Co does not pay a cash dividend."
+    },
+    {
+      "id": "q3-2026-earnings-release#full-year-2026-outlook",
+      "sourceId": "q3-2026-earnings-release",
+      "title": "Happy Co Reports Third Quarter 2026 Results",
+      "badge": "8-K",
+      "form": "Earnings Release (furnished on Form 8-K)",
+      "filedOn": "2026-10-28",
+      "urlPath": "/happyco/disclosures/q3-2026-earnings-release",
+      "section": "Full year 2026 outlook",
+      "anchor": "full-year-2026-outlook",
+      "text": "Happy Co narrowed and raised the low end of its full-year 2026 outlook: Net sales of $940 million to $948 million, compared with the prior outlook of $936 million to $946 million. Gross margin of approximately 56.5%. Adjusted EBITDA of $146 million to $150 million, compared with the prior outlook of $145 million to $149 million. Adjusted diluted earnings per share of $0.78 to $0.82, compared with the prior outlook of $0.77 to $0.81. Capital expenditures of approximately $40 million.\n\nThe outlook assumes no material change in consumer demand, input costs or foreign exchange rates, and excludes the impact of any acquisitions, divestitures or new debt financing."
+    },
+    {
+      "id": "q3-2026-earnings-release#conference-call-details",
+      "sourceId": "q3-2026-earnings-release",
+      "title": "Happy Co Reports Third Quarter 2026 Results",
+      "badge": "8-K",
+      "form": "Earnings Release (furnished on Form 8-K)",
+      "filedOn": "2026-10-28",
+      "urlPath": "/happyco/disclosures/q3-2026-earnings-release",
+      "section": "Conference call details",
+      "anchor": "conference-call-details",
+      "text": "Happy Co will host a conference call at 8:30 a.m. Eastern Time on October 28, 2026. The live webcast and a replay will be available on the company’s Investor Relations website. The toll-free dial-in is 1-800-555-0199; the passcode is HAPPY. A telephone replay will be available through November 11, 2026."
+    },
+    {
+      "id": "q3-2026-earnings-release#about-happy-co",
+      "sourceId": "q3-2026-earnings-release",
+      "title": "Happy Co Reports Third Quarter 2026 Results",
+      "badge": "8-K",
+      "form": "Earnings Release (furnished on Form 8-K)",
+      "filedOn": "2026-10-28",
+      "urlPath": "/happyco/disclosures/q3-2026-earnings-release",
+      "section": "About Happy Co",
+      "anchor": "about-happy-co",
+      "text": "Happy Co makes feel-good everyday drinks and snacks. Founded in 2012 in Austin, Texas, Happy Co sells its products in about 42,000 retail doors in the United States and in selected international markets, and directly to consumers through its website and subscription program. Its brands include Happy Soda, Sunny Snacks and Happy Daily."
+    },
+    {
+      "id": "q3-2026-earnings-release#forward-looking-statements-and-non-gaap-measures",
+      "sourceId": "q3-2026-earnings-release",
+      "title": "Happy Co Reports Third Quarter 2026 Results",
+      "badge": "8-K",
+      "form": "Earnings Release (furnished on Form 8-K)",
+      "filedOn": "2026-10-28",
+      "urlPath": "/happyco/disclosures/q3-2026-earnings-release",
+      "section": "Forward-looking statements and non-GAAP measures",
+      "anchor": "forward-looking-statements-and-non-gaap-measures",
+      "text": "This release contains forward-looking statements, including statements about the full-year 2026 outlook, product launches, retail distribution and consumer demand. Actual results may differ materially because of risks described in Happy Co’s filings with the Securities and Exchange Commission, including its Annual Report on Form 10-K for fiscal year 2025. Happy Co undertakes no obligation to update these statements except as required by law.\n\nAdjusted EBITDA, adjusted diluted earnings per share and free cash flow are non-GAAP measures. They exclude items such as depreciation and amortization, stock-based compensation and related tax effects, and are presented as supplemental information and not as substitutes for GAAP measures. Happy Co does not provide a reconciliation of forward-looking adjusted measures because certain items cannot be predicted with reasonable certainty."
+    },
+    {
+      "id": "news-sunny-oat-launch#overview",
+      "sourceId": "news-sunny-oat-launch",
+      "title": "Happy Co Launches Sunny Oat Cold Brew",
+      "badge": "News",
+      "form": "News Release",
+      "filedOn": "2026-09-22",
+      "urlPath": "/happyco/disclosures/news-sunny-oat-launch",
+      "section": "Happy Co Launches Sunny Oat Cold Brew",
+      "anchor": "",
+      "text": "AUSTIN, Texas — September 22, 2026 — Happy Co (NYSE: HAPY) today launched Sunny Oat Cold Brew, a ready-to-drink oat cold brew sold under the Happy Daily brand. Sunny Oat Cold Brew will be available in three flavors — Original, Mocha and Vanilla — in 11-ounce cans through approximately 12,000 retail doors beginning in the fourth quarter of 2026 and through the company’s direct-to-consumer website and subscription program.\n\nSunny Oat Cold Brew contains 140 calories, 5 grams of sugar and 120 milligrams of caffeine per can. The suggested retail price is $3.49 per can, and a 12-pack is available on Happy Co’s website for $39.99.\n\n“Sunny Oat Cold Brew is the kind of product that our customers have been asking us to make,” said Maya Chen, Chief Executive Officer and Co-Founder. “It brings together two things we know well: delicious coffee drinks and a feel-good, better-for-you profile. It also shows how we can use our existing manufacturing capacity in Austin to launch products quickly.”\n\nThe launch will be supported by an $8 million marketing campaign in the second half of 2026, including digital, social media, in-store displays and sampling at retail partners. Production will take place at Happy Co’s Austin, Texas facility.\n\nManagement expects Sunny Oat Cold Brew to contribute approximately $45 million to $55 million of net sales in fiscal year 2027. This expectation is a forward-looking statement, is not included in the company’s fiscal year 2026 outlook and depends on retail acceptance, consumer demand and production availability.\n\n“We see a long runway for cold coffee in the ready-to-drink category,” said Samira Patel, Chief Operating Officer. “Our sales team has already secured placement with several national retail partners, and our supply chain is ready for the launch.”"
+    },
+    {
+      "id": "news-sunny-oat-launch#about-happy-co",
+      "sourceId": "news-sunny-oat-launch",
+      "title": "Happy Co Launches Sunny Oat Cold Brew",
+      "badge": "News",
+      "form": "News Release",
+      "filedOn": "2026-09-22",
+      "urlPath": "/happyco/disclosures/news-sunny-oat-launch",
+      "section": "About Happy Co",
+      "anchor": "about-happy-co",
+      "text": "Happy Co makes feel-good everyday drinks and snacks. Founded in 2012 in Austin, Texas, Happy Co sells its products in about 42,000 retail doors and directly to consumers through its website and subscription program. Its brands include Happy Soda, Sunny Snacks and Happy Daily."
+    },
+    {
+      "id": "news-sunny-oat-launch#forward-looking-statements",
+      "sourceId": "news-sunny-oat-launch",
+      "title": "Happy Co Launches Sunny Oat Cold Brew",
+      "badge": "News",
+      "form": "News Release",
+      "filedOn": "2026-09-22",
+      "urlPath": "/happyco/disclosures/news-sunny-oat-launch",
+      "section": "Forward-looking statements",
+      "anchor": "forward-looking-statements",
+      "text": "This release includes forward-looking statements about the retail distribution, marketing support and expected fiscal year 2027 net sales contribution of Sunny Oat Cold Brew. Actual results may differ materially because of retail acceptance, consumer demand, competition, production availability and other risks described in Happy Co’s filings with the Securities and Exchange Commission."
+    },
+    {
+      "id": "8-k-cfo-transition#overview",
+      "sourceId": "8-k-cfo-transition",
+      "title": "Happy Co Announces Chief Financial Officer Transition",
+      "badge": "8-K",
+      "form": "Form 8-K (Item 5.02)",
+      "filedOn": "2026-09-08",
+      "urlPath": "/happyco/disclosures/8-k-cfo-transition",
+      "section": "Happy Co Announces Chief Financial Officer Transition",
+      "anchor": "",
+      "text": "AUSTIN, Texas — September 8, 2026 — Happy Co (NYSE: HAPY) today announced that its board of directors appointed Daniel Okafor as Chief Financial Officer, effective October 1, 2026. Elena Ruiz, who has served as Chief Financial Officer since 2016, will retire from the company effective September 30, 2026, and will support the transition through a short consulting arrangement."
+    },
+    {
+      "id": "8-k-cfo-transition#appointment-of-daniel-okafor",
+      "sourceId": "8-k-cfo-transition",
+      "title": "Happy Co Announces Chief Financial Officer Transition",
+      "badge": "8-K",
+      "form": "Form 8-K (Item 5.02)",
+      "filedOn": "2026-09-08",
+      "urlPath": "/happyco/disclosures/8-k-cfo-transition",
+      "section": "Appointment of Daniel Okafor",
+      "anchor": "appointment-of-daniel-okafor",
+      "text": "Daniel Okafor, 44, has served as Happy Co’s interim Chief Financial Officer since June 15, 2026 and has been with the company since March 2022, most recently as Vice President, Finance. Before joining Happy Co, Mr. Okafor spent eleven years at Lone Star Retail Group, where he served in several finance roles including Senior Vice President, Financial Planning and Analysis, and previously worked at Brightline Foods.\n\nMr. Okafor is not a party to any arrangement or understanding with any other person pursuant to which he was appointed. He has no family relationships with any other executive officer or director of Happy Co, and there are no related-party transactions between Happy Co and Mr. Okafor that would require disclosure.\n\nIn connection with his appointment, Mr. Okafor will receive an annual base salary of $600,000 and will be eligible for an annual cash bonus with a target of 80% of base salary, based on the achievement of company and individual performance goals. He will also receive a restricted stock unit award with a grant-date fair value of $2.4 million, vesting in equal annual installments over four years, subject to continued service. Mr. Okafor will participate in Happy Co’s compensation and benefits programs and its executive severance plan on the same basis as other executive officers."
+    },
+    {
+      "id": "8-k-cfo-transition#retirement-of-elena-ruiz",
+      "sourceId": "8-k-cfo-transition",
+      "title": "Happy Co Announces Chief Financial Officer Transition",
+      "badge": "8-K",
+      "form": "Form 8-K (Item 5.02)",
+      "filedOn": "2026-09-08",
+      "urlPath": "/happyco/disclosures/8-k-cfo-transition",
+      "section": "Retirement of Elena Ruiz",
+      "anchor": "retirement-of-elena-ruiz",
+      "text": "Ms. Ruiz notified the board on June 12, 2026 of her intention to retire. She served as Chief Financial Officer from 2016 until June 2026 and has stepped back from day-to-day responsibilities while supporting the transition. Ms. Ruiz will not receive severance benefits in connection with her retirement. The company entered into a six-month consulting arrangement under which Ms. Ruiz will receive $25,000 per month to support financial reporting and investor relations transition matters.\n\n“Elena built the financial foundation that allowed Happy Co to grow from a private company into a public one,” said Maya Chen, Chief Executive Officer and Co-Founder. “We are grateful for her leadership and wish her a happy retirement. Daniel has been an important partner to our leadership team for four years, and the board and I are confident in his ability to lead our finance organization.”\n\n“I am honored to serve as Happy Co’s Chief Financial Officer at such an exciting time,” said Mr. Okafor. “The company has a strong balance sheet, consistent cash generation and a clear strategy. I look forward to continuing to work with our team and our investors.”\n\nThe disclosure in this report is furnished under Item 5.02 of Form 8-K. A copy of the company’s press release is attached as Exhibit 99.1."
+    },
+    {
+      "id": "q2-2026-earnings-release#overview",
+      "sourceId": "q2-2026-earnings-release",
+      "title": "Happy Co Reports Second Quarter 2026 Results",
+      "badge": "8-K",
+      "form": "Earnings Release (furnished on Form 8-K)",
+      "filedOn": "2026-07-29",
+      "urlPath": "/happyco/disclosures/q2-2026-earnings-release",
+      "section": "Happy Co Reports Second Quarter 2026 Results",
+      "anchor": "",
+      "text": "AUSTIN, Texas — July 29, 2026 — Happy Co (NYSE: HAPY) today announced financial results for the second quarter ended June 30, 2026."
+    },
+    {
+      "id": "q2-2026-earnings-release#second-quarter-2026-results",
+      "sourceId": "q2-2026-earnings-release",
+      "title": "Happy Co Reports Second Quarter 2026 Results",
+      "badge": "8-K",
+      "form": "Earnings Release (furnished on Form 8-K)",
+      "filedOn": "2026-07-29",
+      "urlPath": "/happyco/disclosures/q2-2026-earnings-release",
+      "section": "Second quarter 2026 results",
+      "anchor": "second-quarter-2026-results",
+      "text": "Net sales increased 15.9% to $241.2 million, compared with $208.1 million in the second quarter of 2025. Gross profit was $136.0 million, or 56.4% of net sales, compared with $116.5 million, or 56.0% of net sales, a year ago.\n\nOperating income was $33.4 million. Net income was $20.3 million, and diluted earnings per share was $0.17. The effective tax rate was 41.5%.\n\nAdjusted EBITDA was $38.6 million, or 16.0% of net sales. Adjusted diluted earnings per share was $0.21.\n\nActive members reached 2.28 million as of June 30, 2026, up from 1.74 million a year earlier. Direct-to-consumer sales represented 30% of net sales. Retail doors were approximately 40,500.\n\nFor the first half of 2026, net sales increased 15.0% to $460.6 million. Net income was $34.5 million, or $0.29 per diluted share. Adjusted EBITDA was $71.7 million and adjusted diluted earnings per share was $0.40."
+    },
+    {
+      "id": "q2-2026-earnings-release#management-commentary",
+      "sourceId": "q2-2026-earnings-release",
+      "title": "Happy Co Reports Second Quarter 2026 Results",
+      "badge": "8-K",
+      "form": "Earnings Release (furnished on Form 8-K)",
+      "filedOn": "2026-07-29",
+      "urlPath": "/happyco/disclosures/q2-2026-earnings-release",
+      "section": "Management commentary",
+      "anchor": "management-commentary",
+      "text": "“Our team delivered another quarter of balanced growth,” said Maya Chen, Chief Executive Officer and Co-Founder. “We are expanding shelf space with existing retail partners, our subscription program is growing, and our innovation pipeline is the strongest it has been. We are raising our full-year outlook for the second time this year.”\n\n“We continue to generate strong cash flow while investing in capacity and brand,” said Daniel Okafor, who served as interim Chief Financial Officer during the quarter. “We ended the quarter with $224.0 million of cash and short-term investments and no borrowings under our revolving credit facility.”"
+    },
+    {
+      "id": "q2-2026-earnings-release#full-year-2026-outlook",
+      "sourceId": "q2-2026-earnings-release",
+      "title": "Happy Co Reports Second Quarter 2026 Results",
+      "badge": "8-K",
+      "form": "Earnings Release (furnished on Form 8-K)",
+      "filedOn": "2026-07-29",
+      "urlPath": "/happyco/disclosures/q2-2026-earnings-release",
+      "section": "Full year 2026 outlook",
+      "anchor": "full-year-2026-outlook",
+      "text": "Happy Co raised its full-year 2026 outlook: Net sales of $936 million to $946 million, compared with the prior outlook of $925 million to $935 million. Gross margin of approximately 56.5%. Adjusted EBITDA of $145 million to $149 million, compared with the prior outlook of $140 million to $145 million. Adjusted diluted earnings per share of $0.77 to $0.81, compared with the prior outlook of $0.74 to $0.78. Capital expenditures of approximately $40 million.\n\nThe outlook assumes no material change in consumer demand, input costs or foreign exchange rates, and excludes the impact of any acquisitions, divestitures or new debt financing."
+    },
+    {
+      "id": "q2-2026-earnings-release#about-happy-co",
+      "sourceId": "q2-2026-earnings-release",
+      "title": "Happy Co Reports Second Quarter 2026 Results",
+      "badge": "8-K",
+      "form": "Earnings Release (furnished on Form 8-K)",
+      "filedOn": "2026-07-29",
+      "urlPath": "/happyco/disclosures/q2-2026-earnings-release",
+      "section": "About Happy Co",
+      "anchor": "about-happy-co",
+      "text": "Happy Co makes feel-good everyday drinks and snacks. Founded in 2012 in Austin, Texas, Happy Co sells its products in about 40,500 retail doors and directly to consumers through its website and subscription program. Its brands include Happy Soda, Sunny Snacks and Happy Daily."
+    },
+    {
+      "id": "q2-2026-earnings-release#forward-looking-statements-and-non-gaap-measures",
+      "sourceId": "q2-2026-earnings-release",
+      "title": "Happy Co Reports Second Quarter 2026 Results",
+      "badge": "8-K",
+      "form": "Earnings Release (furnished on Form 8-K)",
+      "filedOn": "2026-07-29",
+      "urlPath": "/happyco/disclosures/q2-2026-earnings-release",
+      "section": "Forward-looking statements and non-GAAP measures",
+      "anchor": "forward-looking-statements-and-non-gaap-measures",
+      "text": "This release contains forward-looking statements about the full-year 2026 outlook, growth and cash flow. Actual results may differ materially because of the risks described in Happy Co’s filings with the Securities and Exchange Commission. Adjusted EBITDA, adjusted diluted earnings per share and free cash flow are non-GAAP measures. Happy Co undertakes no obligation to update forward-looking statements except as required by law."
+    },
+    {
+      "id": "2026-proxy-summary#overview",
+      "sourceId": "2026-proxy-summary",
+      "title": "2026 Proxy Statement Summary",
+      "badge": "Proxy",
+      "form": "Proxy Statement Summary (DEF 14A)",
+      "filedOn": "2026-04-02",
+      "urlPath": "/happyco/disclosures/2026-proxy-summary",
+      "section": "2026 Proxy Statement Summary",
+      "anchor": "",
+      "text": "This summary describes Happy Co’s proxy statement for the 2026 annual meeting of stockholders, filed with the Securities and Exchange Commission on April 2, 2026. The annual meeting was held on May 14, 2026."
+    },
+    {
+      "id": "2026-proxy-summary#annual-meeting-and-voting",
+      "sourceId": "2026-proxy-summary",
+      "title": "2026 Proxy Statement Summary",
+      "badge": "Proxy",
+      "form": "Proxy Statement Summary (DEF 14A)",
+      "filedOn": "2026-04-02",
+      "urlPath": "/happyco/disclosures/2026-proxy-summary",
+      "section": "Annual meeting and voting",
+      "anchor": "annual-meeting-and-voting",
+      "text": "Stockholders were asked to elect nine directors, ratify the appointment of Hargrove & Pike LLP as independent registered public accounting firm for fiscal year 2026, approve named executive officer compensation on an advisory basis, and approve an amendment to the 2021 Equity Incentive Plan to increase the number of shares available. All proposals passed. The auditor ratification received 97% support, and 94% of votes cast supported the say-on-pay proposal. Stockholders are asked to vote on say-on-pay annually."
+    },
+    {
+      "id": "2026-proxy-summary#board-of-directors",
+      "sourceId": "2026-proxy-summary",
+      "title": "2026 Proxy Statement Summary",
+      "badge": "Proxy",
+      "form": "Proxy Statement Summary (DEF 14A)",
+      "filedOn": "2026-04-02",
+      "urlPath": "/happyco/disclosures/2026-proxy-summary",
+      "section": "Board of directors",
+      "anchor": "board-of-directors",
+      "text": "The board consists of nine directors, eight of whom are independent under New York Stock Exchange standards. Patricia Nakamura serves as independent chair of the board. Maya Chen, Chief Executive Officer and Co-Founder, is the only employee director.\n\nThe directors are Maya Chen, Patricia Nakamura, Priya Raghavan, Thomas Becker, Luis Ortega, Aisha Bello, Henrik Sørensen, Grace Kim and David Whitfield. The average tenure of the board is 4.6 years, and three directors have joined since 2022.\n\nCommittees: the Audit Committee is chaired by Thomas Becker; the Compensation Committee is chaired by Aisha Bello; the Nominating and Governance Committee is chaired by Grace Kim. Each committee consists solely of independent directors."
+    },
+    {
+      "id": "2026-proxy-summary#corporate-governance",
+      "sourceId": "2026-proxy-summary",
+      "title": "2026 Proxy Statement Summary",
+      "badge": "Proxy",
+      "form": "Proxy Statement Summary (DEF 14A)",
+      "filedOn": "2026-04-02",
+      "urlPath": "/happyco/disclosures/2026-proxy-summary",
+      "section": "Corporate governance",
+      "anchor": "corporate-governance",
+      "text": "Happy Co has adopted a majority voting standard for uncontested director elections and has no shareholder rights plan, commonly known as a poison pill. The company has also adopted proxy access, allowing a stockholder or group of up to 20 stockholders owning at least 3% of shares for at least three years to nominate up to two directors or 20% of the board. The board conducts annual board and committee evaluations and has a stock ownership guideline for directors and executives."
+    },
+    {
+      "id": "2026-proxy-summary#executive-compensation",
+      "sourceId": "2026-proxy-summary",
+      "title": "2026 Proxy Statement Summary",
+      "badge": "Proxy",
+      "form": "Proxy Statement Summary (DEF 14A)",
+      "filedOn": "2026-04-02",
+      "urlPath": "/happyco/disclosures/2026-proxy-summary",
+      "section": "Executive compensation",
+      "anchor": "executive-compensation",
+      "text": "The Compensation Committee designs executive compensation to link pay with long-term stockholder value. In fiscal year 2025, approximately 70% of the Chief Executive Officer’s target compensation was performance-based or equity-based.\n\nFiscal year 2025 compensation for the Chief Executive Officer and Chief Financial Officer: Maya Chen, Chief Executive Officer and Co-Founder: total compensation of $6.4 million, consisting of base salary of $850,000, stock awards of $4.75 million, non-equity incentive compensation of $600,000 and other compensation of $200,000. Elena Ruiz, Chief Financial Officer: total compensation of $3.1 million, consisting of base salary of $600,000, stock awards of $2.0 million, non-equity incentive compensation of $420,000 and other compensation of $80,000.\n\nThe company provides limited perquisites and does not provide tax gross-ups to executives. The Compensation Committee engaged an independent compensation consultant during fiscal year 2025."
+    },
+    {
+      "id": "2026-proxy-summary#equity-ownership",
+      "sourceId": "2026-proxy-summary",
+      "title": "2026 Proxy Statement Summary",
+      "badge": "Proxy",
+      "form": "Proxy Statement Summary (DEF 14A)",
+      "filedOn": "2026-04-02",
+      "urlPath": "/happyco/disclosures/2026-proxy-summary",
+      "section": "Equity ownership",
+      "anchor": "equity-ownership",
+      "text": "As of March 1, 2026, Maya Chen beneficially owned approximately 4.8% of Happy Co’s outstanding common stock. All directors and executive officers as a group beneficially owned approximately 8.2% of outstanding shares. No stockholder held more than 5% of the company’s common stock other than the co-founders and certain institutional investors."
+    },
+    {
+      "id": "2026-proxy-summary#stockholder-engagement",
+      "sourceId": "2026-proxy-summary",
+      "title": "2026 Proxy Statement Summary",
+      "badge": "Proxy",
+      "form": "Proxy Statement Summary (DEF 14A)",
+      "filedOn": "2026-04-02",
+      "urlPath": "/happyco/disclosures/2026-proxy-summary",
+      "section": "Stockholder engagement",
+      "anchor": "stockholder-engagement",
+      "text": "During fiscal year 2025, Happy Co contacted stockholders representing more than 70% of its outstanding shares and held engagement meetings with investors representing approximately 45% of outstanding shares. Topics included compensation, board composition, capital allocation and governance practices."
+    },
+    {
+      "id": "fy-2025-10k#overview",
+      "sourceId": "fy-2025-10k",
+      "title": "Annual Report on Form 10-K for Fiscal Year 2025",
+      "badge": "10-K",
+      "form": "Form 10-K",
+      "filedOn": "2026-02-18",
+      "urlPath": "/happyco/disclosures/fy-2025-10k",
+      "section": "Annual Report on Form 10-K for Fiscal Year 2025",
+      "anchor": "",
+      "text": "This summary describes Happy Co’s Annual Report on Form 10-K for the fiscal year ended December 31, 2025, filed with the Securities and Exchange Commission on February 18, 2026. Dollar amounts are in millions except per-share data."
+    },
+    {
+      "id": "fy-2025-10k#business-overview",
+      "sourceId": "fy-2025-10k",
+      "title": "Annual Report on Form 10-K for Fiscal Year 2025",
+      "badge": "10-K",
+      "form": "Form 10-K",
+      "filedOn": "2026-02-18",
+      "urlPath": "/happyco/disclosures/fy-2025-10k",
+      "section": "Business overview",
+      "anchor": "business-overview",
+      "text": "Happy Co was founded in 2012 in Austin, Texas and completed its initial public offering in 2021. The company makes feel-good everyday drinks and snacks sold under three brands: Happy Soda, Sunny Snacks and Happy Daily. Products are sold through about 39,000 retail doors at the end of fiscal 2025, through direct-to-consumer channels including a subscription program, and in Canada, the United Kingdom, Germany and the Netherlands.\n\nThe company operates manufacturing facilities in Austin, Texas and Reno, Nevada, and a facility in Rotterdam, the Netherlands. It also uses third-party co-manufacturers for certain snack and beverage production. Happy Co had 1,450 full-time employees as of December 31, 2025.\n\nThe company reports in three segments: Beverages, Snacks and International."
+    },
+    {
+      "id": "fy-2025-10k#fiscal-2025-results",
+      "sourceId": "fy-2025-10k",
+      "title": "Annual Report on Form 10-K for Fiscal Year 2025",
+      "badge": "10-K",
+      "form": "Form 10-K",
+      "filedOn": "2026-02-18",
+      "urlPath": "/happyco/disclosures/fy-2025-10k",
+      "section": "Fiscal 2025 results",
+      "anchor": "fiscal-2025-results",
+      "text": "Net sales were $812.6 million in fiscal 2025, an increase of 15.3% from $704.8 million in fiscal 2024. Fiscal 2024 net sales had grown 15.1% from $612.4 million in fiscal 2023.\n\nGross profit was $452.4 million, or 55.7% of net sales, compared with $388.4 million, or 55.1%, in fiscal 2024. Operating income was $96.3 million, compared with $79.6 million. Net income was $71.5 million, or $0.60 per diluted share, compared with $58.2 million, or $0.49 per diluted share, in fiscal 2024.\n\nAdjusted EBITDA was $122.8 million, or 15.1% of net sales, compared with $102.5 million, or 14.5%, in fiscal 2024. Adjusted diluted earnings per share was $0.68, compared with $0.56.\n\nDirect-to-consumer sales were $243.8 million, or 30% of net sales, compared with 29% in fiscal 2024. Active members were 1.95 million at the end of fiscal 2025, up from 1.66 million a year earlier. Retail doors increased to 39,000 from 34,000."
+    },
+    {
+      "id": "fy-2025-10k#segment-results",
+      "sourceId": "fy-2025-10k",
+      "title": "Annual Report on Form 10-K for Fiscal Year 2025",
+      "badge": "10-K",
+      "form": "Form 10-K",
+      "filedOn": "2026-02-18",
+      "urlPath": "/happyco/disclosures/fy-2025-10k",
+      "section": "Segment results",
+      "anchor": "segment-results",
+      "text": "Beverages: Net sales of $452.1 million in fiscal 2025, up 13.8% from $397.2 million in fiscal 2024. Snacks: Net sales of $258.6 million, up 17.5% from $220.1 million. International: Net sales of $101.9 million, up 16.5% from $87.5 million."
+    },
+    {
+      "id": "fy-2025-10k#liquidity-and-capital-resources",
+      "sourceId": "fy-2025-10k",
+      "title": "Annual Report on Form 10-K for Fiscal Year 2025",
+      "badge": "10-K",
+      "form": "Form 10-K",
+      "filedOn": "2026-02-18",
+      "urlPath": "/happyco/disclosures/fy-2025-10k",
+      "section": "Liquidity and capital resources",
+      "anchor": "liquidity-and-capital-resources",
+      "text": "Net cash provided by operating activities was $118.2 million in fiscal 2025. Capital expenditures were $34.6 million and free cash flow was $83.6 million. As of December 31, 2025, cash and cash equivalents were $202.1 million, short-term investments were $55.0 million, and long-term debt was $150.0 million.\n\nThe company had $150.0 million available under its revolving credit facility, with no borrowings outstanding at year end. On February 18, 2026, the board of directors authorized a share repurchase program of up to $100 million of common stock. No shares were repurchased in fiscal 2025. Happy Co has never paid a cash dividend and does not intend to pay one in the foreseeable future."
+    },
+    {
+      "id": "fy-2025-10k#risk-factors",
+      "sourceId": "fy-2025-10k",
+      "title": "Annual Report on Form 10-K for Fiscal Year 2025",
+      "badge": "10-K",
+      "form": "Form 10-K",
+      "filedOn": "2026-02-18",
+      "urlPath": "/happyco/disclosures/fy-2025-10k",
+      "section": "Risk factors",
+      "anchor": "risk-factors",
+      "text": "Investors should carefully consider the risks described in the Annual Report, including those related to: Consumer demand and changing preferences for healthier drinks and snacks. Input cost volatility for ingredients, aluminum, packaging and freight. Food safety, quality and recall risks. Dependence on third-party co-manufacturers and a limited number of production facilities. Competition from larger food and beverage companies and private-label brands. International operations, including foreign exchange, tariffs and regulatory requirements. Supply chain concentration and availability of key ingredients. Cybersecurity and reliance on information systems. Intellectual property and brand protection. Attraction and retention of employees and executive leadership."
+    },
+    {
+      "id": "fy-2025-10k#properties",
+      "sourceId": "fy-2025-10k",
+      "title": "Annual Report on Form 10-K for Fiscal Year 2025",
+      "badge": "10-K",
+      "form": "Form 10-K",
+      "filedOn": "2026-02-18",
+      "urlPath": "/happyco/disclosures/fy-2025-10k",
+      "section": "Properties",
+      "anchor": "properties",
+      "text": "The company owns its headquarters and manufacturing facility in Austin, Texas, owns its manufacturing facility in Reno, Nevada, and leases its facility in Rotterdam, the Netherlands and its sales offices. The company considers its properties adequate for current operations."
+    },
+    {
+      "id": "fy-2025-10k#legal-proceedings",
+      "sourceId": "fy-2025-10k",
+      "title": "Annual Report on Form 10-K for Fiscal Year 2025",
+      "badge": "10-K",
+      "form": "Form 10-K",
+      "filedOn": "2026-02-18",
+      "urlPath": "/happyco/disclosures/fy-2025-10k",
+      "section": "Legal proceedings",
+      "anchor": "legal-proceedings",
+      "text": "The company is not a party to any material legal proceedings."
+    },
+    {
+      "id": "fy-2025-10k#governance",
+      "sourceId": "fy-2025-10k",
+      "title": "Annual Report on Form 10-K for Fiscal Year 2025",
+      "badge": "10-K",
+      "form": "Form 10-K",
+      "filedOn": "2026-02-18",
+      "urlPath": "/happyco/disclosures/fy-2025-10k",
+      "section": "Governance",
+      "anchor": "governance",
+      "text": "The board of directors had nine directors as of the date of the filing, eight of whom were independent. Patricia Nakamura served as chair of the board. The company’s common stock trades on the New York Stock Exchange under the symbol HAPY."
+    },
+    {
+      "id": "q4-2025-earnings-release#overview",
+      "sourceId": "q4-2025-earnings-release",
+      "title": "Happy Co Reports Fourth Quarter and Full Year 2025 Results",
+      "badge": "8-K",
+      "form": "Earnings Release (furnished on Form 8-K)",
+      "filedOn": "2026-02-18",
+      "urlPath": "/happyco/disclosures/q4-2025-earnings-release",
+      "section": "Happy Co Reports Fourth Quarter and Full Year 2025 Results",
+      "anchor": "",
+      "text": "AUSTIN, Texas — February 18, 2026 — Happy Co (NYSE: HAPY) today announced financial results for the fourth quarter and full year ended December 31, 2025."
+    },
+    {
+      "id": "q4-2025-earnings-release#fourth-quarter-2025-results",
+      "sourceId": "q4-2025-earnings-release",
+      "title": "Happy Co Reports Fourth Quarter and Full Year 2025 Results",
+      "badge": "8-K",
+      "form": "Earnings Release (furnished on Form 8-K)",
+      "filedOn": "2026-02-18",
+      "urlPath": "/happyco/disclosures/q4-2025-earnings-release",
+      "section": "Fourth quarter 2025 results",
+      "anchor": "fourth-quarter-2025-results",
+      "text": "Net sales increased 13.9% to $192.8 million, compared with $169.3 million in the fourth quarter of 2024. Gross profit was $107.0 million, or 55.5% of net sales. Operating income was $24.8 million, net income was $19.5 million, and diluted earnings per share was $0.16.\n\nAdjusted EBITDA was $28.4 million, or 14.7% of net sales. Adjusted diluted earnings per share was $0.19.\n\nDirect-to-consumer sales represented 30% of fourth quarter net sales. Active members were 1.95 million as of December 31, 2025, up from 1.66 million a year earlier."
+    },
+    {
+      "id": "q4-2025-earnings-release#full-year-2025-results",
+      "sourceId": "q4-2025-earnings-release",
+      "title": "Happy Co Reports Fourth Quarter and Full Year 2025 Results",
+      "badge": "8-K",
+      "form": "Earnings Release (furnished on Form 8-K)",
+      "filedOn": "2026-02-18",
+      "urlPath": "/happyco/disclosures/q4-2025-earnings-release",
+      "section": "Full year 2025 results",
+      "anchor": "full-year-2025-results",
+      "text": "Net sales were $812.6 million, up 15.3% from $704.8 million in fiscal 2024. Gross margin was 55.7%, compared with 55.1% in fiscal 2024. Operating income was $96.3 million, net income was $71.5 million, and diluted earnings per share was $0.60.\n\nAdjusted EBITDA was $122.8 million, or 15.1% of net sales. Adjusted diluted earnings per share was $0.68. Direct-to-consumer sales represented 30% of net sales, or $243.8 million."
+    },
+    {
+      "id": "q4-2025-earnings-release#capital-allocation",
+      "sourceId": "q4-2025-earnings-release",
+      "title": "Happy Co Reports Fourth Quarter and Full Year 2025 Results",
+      "badge": "8-K",
+      "form": "Earnings Release (furnished on Form 8-K)",
+      "filedOn": "2026-02-18",
+      "urlPath": "/happyco/disclosures/q4-2025-earnings-release",
+      "section": "Capital allocation",
+      "anchor": "capital-allocation",
+      "text": "“We ended 2025 with $202.1 million of cash, $55.0 million of short-term investments and $150.0 million of long-term debt,” said Chief Financial Officer Elena Ruiz. “Our board has authorized a $100 million share repurchase program, which gives us flexibility to return capital while we keep investing in growth. We do not pay a dividend and do not plan to begin one in the near term.”\n\nThe board of directors authorized the repurchase program on February 18, 2026. Repurchases may be made through open market purchases or other methods, with no expiration date."
+    },
+    {
+      "id": "q4-2025-earnings-release#fiscal-year-2026-outlook",
+      "sourceId": "q4-2025-earnings-release",
+      "title": "Happy Co Reports Fourth Quarter and Full Year 2025 Results",
+      "badge": "8-K",
+      "form": "Earnings Release (furnished on Form 8-K)",
+      "filedOn": "2026-02-18",
+      "urlPath": "/happyco/disclosures/q4-2025-earnings-release",
+      "section": "Fiscal year 2026 outlook",
+      "anchor": "fiscal-year-2026-outlook",
+      "text": "Happy Co introduced its outlook for fiscal year 2026: Net sales of $925 million to $935 million. Gross margin of approximately 56.0%. Adjusted EBITDA of $140 million to $145 million. Adjusted diluted earnings per share of $0.74 to $0.78. Capital expenditures of approximately $40 million.\n\nThe outlook assumes no material change in consumer demand, input costs or foreign exchange rates. It excludes any acquisitions or divestitures."
+    },
+    {
+      "id": "q4-2025-earnings-release#conference-call-details",
+      "sourceId": "q4-2025-earnings-release",
+      "title": "Happy Co Reports Fourth Quarter and Full Year 2025 Results",
+      "badge": "8-K",
+      "form": "Earnings Release (furnished on Form 8-K)",
+      "filedOn": "2026-02-18",
+      "urlPath": "/happyco/disclosures/q4-2025-earnings-release",
+      "section": "Conference call details",
+      "anchor": "conference-call-details",
+      "text": "Happy Co hosted a conference call at 8:30 a.m. Eastern Time on February 18, 2026 to discuss the results. A replay was made available on the Investor Relations website."
+    },
+    {
+      "id": "q4-2025-earnings-release#about-happy-co",
+      "sourceId": "q4-2025-earnings-release",
+      "title": "Happy Co Reports Fourth Quarter and Full Year 2025 Results",
+      "badge": "8-K",
+      "form": "Earnings Release (furnished on Form 8-K)",
+      "filedOn": "2026-02-18",
+      "urlPath": "/happyco/disclosures/q4-2025-earnings-release",
+      "section": "About Happy Co",
+      "anchor": "about-happy-co",
+      "text": "Happy Co makes feel-good everyday drinks and snacks. Founded in 2012 in Austin, Texas, Happy Co sells its products in about 39,000 retail doors at the end of 2025 and directly to consumers through its website and subscription program. Its brands include Happy Soda, Sunny Snacks and Happy Daily."
+    },
+    {
+      "id": "q4-2025-earnings-release#forward-looking-statements-and-non-gaap-measures",
+      "sourceId": "q4-2025-earnings-release",
+      "title": "Happy Co Reports Fourth Quarter and Full Year 2025 Results",
+      "badge": "8-K",
+      "form": "Earnings Release (furnished on Form 8-K)",
+      "filedOn": "2026-02-18",
+      "urlPath": "/happyco/disclosures/q4-2025-earnings-release",
+      "section": "Forward-looking statements and non-GAAP measures",
+      "anchor": "forward-looking-statements-and-non-gaap-measures",
+      "text": "This release contains forward-looking statements about the fiscal year 2026 outlook, capital allocation and growth plans. Actual results may differ materially because of the risks described in Happy Co’s filings with the Securities and Exchange Commission. Adjusted EBITDA, adjusted diluted earnings per share and free cash flow are non-GAAP measures presented as supplemental information. Happy Co undertakes no obligation to update forward-looking statements except as required by law."
+    }
+  ]
+}

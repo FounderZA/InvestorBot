@@ -1,0 +1,698 @@
+---
+import MarketingLayout from '../layouts/MarketingLayout.astro';
+import { site, demo } from '../config/site';
+import {
+  SYSTEM_PROMPT,
+  CHAT_GUARDS,
+  TOOL_LABELS,
+  LANDING_SUGGESTIONS,
+} from '../lib/happyco/prompt';
+
+const title = 'InvestorBot — Verified AI answers for investor relations';
+const description =
+  'InvestorBot adds a citation-grounded AI assistant to your IR site. It answers from your published filings and releases, on your investors’ own AI accounts.';
+
+const suggestions = JSON.stringify(LANDING_SUGGESTIONS);
+const toolLabels = JSON.stringify(TOOL_LABELS);
+const guards = JSON.stringify(CHAT_GUARDS);
+
+const claims = [
+  'Answers only from your filings',
+  'Every figure linked to its source',
+  'Scoped to investor relations',
+  'On your domain, in your design',
+];
+
+const problems = [
+  {
+    num: '01',
+    title: 'The model guesses.',
+    body: 'When AI assistants cannot find your filings, they often fill the gap with something plausible. Plausible is not disclosed.',
+    dark: false,
+  },
+  {
+    num: '02',
+    title: 'A 10-Q is not an answer.',
+    body: 'Investors do not want sixty pages at eleven at night. They want the number, the context and the page it came from.',
+    dark: false,
+  },
+  {
+    num: '03',
+    title: 'Your IR inbox is a rerun.',
+    body: 'Net sales? Guidance? Dividend? The same questions land every quarter, and each one takes a person who could be closing the next investor.',
+    dark: true,
+  },
+];
+
+const steps = [
+  {
+    num: '01',
+    title: 'Load your published disclosures',
+    body: 'Earnings releases, 10-K and 10-Q filings, 8-Ks, proxy statements and news. InvestorBot splits them into passages, each tied to its document and section.',
+  },
+  {
+    num: '02',
+    title: 'Publish a read-only MCP endpoint',
+    body: 'Your documents become seven retrieval tools at /api/mcp on your own domain. The assistant can look things up. It cannot write, browse or guess.',
+  },
+  {
+    num: '03',
+    title: 'Drop the assistant onto your site',
+    body: 'One web component, styled with your fonts and colors. Citation cards under each answer link straight to the exact disclosure.',
+  },
+  {
+    num: '04',
+    title: 'Keep the answers honest',
+    body: 'Questions and answers pass through TensorPass guards. If your filings do not cover it, the assistant says so and points to your IR inbox.',
+  },
+];
+
+const tools = [
+  'search_disclosures',
+  'get_company_overview',
+  'get_financials',
+  'get_operating_metrics',
+  'get_guidance',
+  'get_stock_snapshot',
+  'list_events',
+];
+
+const audiences = [
+  {
+    role: 'For IR teams',
+    title: 'Answer the inbox once.',
+    items: [
+      'The usual questions get answered on your site, with receipts.',
+      'Fewer repetitive emails in the weeks after earnings.',
+      'Every answer points back to the filing, not a slide.',
+      'An IR contact is always one click away.',
+    ],
+  },
+  {
+    role: 'For CFOs and FP&A',
+    title: 'One version of the numbers.',
+    items: [
+      'Guidance, segments and non-GAAP metrics come from one source.',
+      'Output stays inside what you have already disclosed.',
+      'No improvised forecasts, price targets or advice.',
+      'Guards and allow-lists are explicit and reviewable.',
+    ],
+  },
+  {
+    role: 'For web and agency teams',
+    title: 'Ship it in a sprint.',
+    items: [
+      'One script tag and one endpoint on your existing stack.',
+      'Themes with plain CSS custom properties.',
+      'Citation cards live in the light DOM, not an iframe.',
+      'No model hosting, vector database or ML ops to run.',
+    ],
+  },
+];
+
+const plans = [
+  {
+    name: 'Starter',
+    price: '$299',
+    unit: '/month',
+    desc: 'For a lean IR team putting its published materials to work on one site.',
+    cta: 'Start with Starter',
+    style: 'ghost',
+    featured: false,
+    features: [
+      'One company site on your domain',
+      'Up to 25 published documents',
+      'Hosted MCP endpoint at /api/mcp',
+      'Citation cards and guardrails',
+      'TensorPass AI Connect chat',
+      'Email support, two business days',
+    ],
+  },
+  {
+    name: 'Growth',
+    price: '$899',
+    unit: '/month',
+    desc: 'For teams that want the assistant to look and feel like the rest of their IR site.',
+    cta: 'Choose Growth',
+    style: 'light',
+    featured: true,
+    features: [
+      'Everything in Starter',
+      'Unlimited documents and filings',
+      'Custom citation card design',
+      'Top questions and answer analytics',
+      'Quarterly knowledge-base refresh',
+      'Priority support, next business day',
+    ],
+  },
+  {
+    name: 'Enterprise',
+    price: 'Custom',
+    unit: '',
+    desc: 'For regulated teams with procurement, security review and more than one property.',
+    cta: 'Talk to us',
+    style: 'ink',
+    featured: false,
+    features: [
+      'Everything in Growth',
+      'Custom guard and allow-list policies',
+      'Multiple sites and brands',
+      'Dedicated onboarding and review',
+      'Security questionnaire and DPA support',
+      'Named support contact',
+    ],
+  },
+];
+
+const faqs = [
+  {
+    q: 'Where do the answers come from?',
+    a: 'Only from the tools InvestorBot builds from your published materials. The assistant can search your disclosures and look up company profile, stock snapshot, financials, operating metrics, guidance and events. It is instructed not to answer from anything else.',
+  },
+  {
+    q: 'What if a visitor asks about something you have not disclosed?',
+    a: 'The tools return nothing useful and the assistant says it could not find the answer in your published materials, then points to your IR contact. It is designed not to guess, and a safe answer catches anything that slips through.',
+  },
+  {
+    q: 'Do visitors need an account?',
+    a: 'No. Visitors get free answers every day through TensorPass, and can sign in with their own TensorPass account for more. You do not manage any accounts.',
+  },
+  {
+    q: 'Can it recommend the stock or give a price target?',
+    a: 'No. It is scoped to published facts and guidance, and declines investment, legal and tax advice, price targets and forecasts beyond your own guidance.',
+  },
+  {
+    q: 'Which assistants can use the MCP endpoint?',
+    a: 'The chat component on your site, plus MCP-capable assistants through the TensorPass connector. The endpoint follows the open Model Context Protocol, so it is not tied to one model vendor.',
+  },
+  {
+    q: 'How does the content stay current?',
+    a: 'You add a release or filing to your knowledge base and rebuild. The tools pick up the new document. There is no re-training and no change to the assistant.',
+  },
+  {
+    q: 'What does setup look like?',
+    a: 'Most teams start with their last four quarters of releases and the latest 10-K. We configure the tools and guards, style the component with your tokens, attach your TensorPass site key and test it against a list of real IR questions.',
+  },
+];
+
+const footerYear = 2026;
+---
+
+<MarketingLayout title={title} description={description}>
+  <header class="m-header">
+    <div class="wrap m-header-inner">
+      <a class="brand" href="/" aria-label="InvestorBot home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M5 6.5h14a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1-1.5 1.5h-8.2L6 20v-3.5H5A1.5 1.5 0 0 1 3.5 15V8A1.5 1.5 0 0 1 5 6.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M8 10.7h8M8 13.7h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+        </span>
+        InvestorBot
+      </a>
+      <nav class="m-nav" aria-label="Primary">
+        <a href="#how-it-works">How it works</a>
+        <a href="#built-for-ir">Built for IR</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="m-header-actions">
+        <a class="btn btn-ink" href={site.bookingUrl}>Book a demo</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">IR + AI, with receipts</p>
+          <h1>Your investors are asking AI. <em>Give it your numbers.</em></h1>
+          <p class="lede">
+            InvestorBot puts a citation-grounded assistant on your IR site, built from the filings and releases you
+            have already published. Every answer points to its source. Nothing else gets through.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href={demo.demoPath}>
+              Try the live demo
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.5 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a class="btn btn-ghost" href={site.bookingUrl}>Book a demo</a>
+          </div>
+          <div class="hero-proof">
+            <span>
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3.5 8.4 3 3 6-6.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Answers only from your filings
+            </span>
+            <span>
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3.5 8.4 3 3 6-6.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Every figure linked to its source
+            </span>
+          </div>
+        </div>
+
+        <div class="demo-col">
+          <div class="demo-shell">
+            <div class="demo-chrome">
+              <span class="demo-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="demo-url">
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <rect x="3.5" y="7" width="9" height="6" rx="1.5" stroke="currentColor" stroke-width="1.4"/>
+                  <path d="M5.5 7V5.5a2.5 2.5 0 0 1 5 0V7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                </svg>
+                happyco.example/investors
+              </span>
+              <span class="demo-live">Live</span>
+            </div>
+            <aiconnect-chat
+              id="landing-chat"
+              variant="inline"
+              mcp={demo.mcpPath}
+              site-key={site.tensorpassSiteKey || undefined}
+              heading="Ask the Happy Co IR assistant"
+              intro="Happy Co (NYSE: HAPY) is the fictional company behind this demo. Ask about results, guidance, dividends or the filings."
+              placeholder="Ask about Q3 2026 results, guidance or dividends..."
+              suggestions={suggestions}
+              tool-labels={toolLabels}
+              system={SYSTEM_PROMPT}
+              guards={guards}
+              locale="en"
+            ></aiconnect-chat>
+          </div>
+          <p class="demo-caption">
+            <span>Live demo. Happy Co is fictional and every figure is illustrative.</span>
+            <span>Powered by TensorPass AI Connect</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="claims" aria-label="Why InvestorBot">
+      <div class="wrap">
+        <ul class="claims-list">
+          {claims.map((claim) => (
+            <li class="claim">
+              <span class="claim-icon" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none"><path d="m3.5 8.4 3 3 6-6.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              {claim}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="problem">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">The gap</p>
+            <h2 class="h2">AI is already answering questions about your company.</h2>
+          </div>
+          <p class="lede">
+            The only question is whether it is working from your published disclosure or from whatever it
+            remembers. InvestorBot makes the answer come from your filings.
+          </p>
+        </div>
+        <div class="problem-grid">
+          {problems.map((problem) => (
+            <article class:list={['problem-card', { 'problem-card-dark': problem.dark }]}>
+              <span class="problem-num">{problem.num}</span>
+              <h3>{problem.title}</h3>
+              <p>{problem.body}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tight" id="how-it-works">
+      <div class="wrap steps-layout">
+        <div>
+          <p class="eyebrow">How it works</p>
+          <h2 class="h2">From filing to <em>answer</em>, in four moves.</h2>
+          <div class="steps">
+            {steps.map((step) => (
+              <div class="step">
+                <span class="step-num">{step.num}</span>
+                <div>
+                  <h3>{step.title}</h3>
+                  <p>{step.body}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="terminal-wrap" aria-hidden="true">
+          <div class="terminal">
+            <div class="terminal-head">
+              <i></i>
+              happyco.example /api/mcp
+              <span>MCP · JSON-RPC</span>
+            </div>
+            <div class="terminal-tools">
+              {tools.map((tool) => <span class="tool-chip">{tool}</span>)}
+              <span class="tool-chip tool-chip-muted">no write tools</span>
+            </div>
+            <div class="terminal-body">
+              <div class="terminal-question">How did Q3 look, and what is the 2026 outlook?</div>
+              <p class="terminal-call">
+                <b>→ search_disclosures</b>({'{'} query: "Q3 2026 results" {'}'})<br />
+                <b>→ get_guidance</b>()
+              </p>
+              <div class="terminal-answer">
+                Net sales grew <strong>16.8%</strong> to <strong>$256.3 million</strong> in Q3 2026, with gross margin of
+                56.8%. Happy Co narrowed and raised the low end of its 2026 outlook to
+                <strong>$940 million to $948 million</strong> in net sales.
+                <a class="terminal-cite" href="/happyco/disclosures/q3-2026-earnings-release">
+                  Q3 2026 earnings release
+                  <svg viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5 11.5 4.5M5.75 4.5h5.75v5.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+              </div>
+              <p class="terminal-note">
+                <svg viewBox="0 0 16 16" fill="none"><path d="m3 8.5 3 3 7-7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Read-only tools · every figure traced to a filing
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="built-for-ir">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Built for IR</p>
+            <h2 class="h2">Not a chatbot bolted onto a PDF.</h2>
+          </div>
+          <p class="lede">
+            The assistant only knows what your tools return. That constraint is the product: it keeps every
+            answer close to your actual disclosure.
+          </p>
+        </div>
+
+        <div class="bento">
+          <article class="tile tile-span-3">
+            <span class="tile-kicker">Citations</span>
+            <h3>Sources arrive as cards, not footnotes.</h3>
+            <p>
+              Each answer can show the filings it relied on, with form type, title and filing date. The card
+              links to the exact page. A handful of CSS variables makes it yours.
+            </p>
+            <div class="tile-visual">
+              <div class="cite-mock" aria-hidden="true">
+                <span class="cite-mock-label">Sources</span>
+                <div class="cite-mock-row">
+                  <span class="cite-mock-badge cite-mock-badge-amber">8-K</span>
+                  <span class="cite-mock-title">
+                    Happy Co Reports Third Quarter 2026 Results
+                    <span class="cite-mock-meta">Filed Oct 28, 2026</span>
+                  </span>
+                  <svg class="cite-mock-arrow" viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5 11.5 4.5M5.75 4.5h5.75v5.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <div class="cite-mock-row">
+                  <span class="cite-mock-badge">10-Q</span>
+                  <span class="cite-mock-title">
+                    Form 10-Q for the quarter ended September 30, 2026
+                    <span class="cite-mock-meta">Filed Oct 29, 2026</span>
+                  </span>
+                  <svg class="cite-mock-arrow" viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5 11.5 4.5M5.75 4.5h5.75v5.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="tile tile-span-3">
+            <span class="tile-kicker">Read-only tools</span>
+            <h3>Lookups, not actions.</h3>
+            <p>
+              The assistant gets seven retrieval tools scoped to your published materials. No writes, no
+              browsing, no access to anything that is not already public.
+            </p>
+            <div class="tool-mock" aria-hidden="true">
+              {tools.map((tool) => <span>{tool}</span>)}
+            </div>
+          </article>
+
+          <article class="tile tile-span-2">
+            <span class="tile-glyph tile-glyph-warm" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5Z" stroke="currentColor" stroke-width="1.7"/></svg>
+            </span>
+            <span class="tile-kicker">Your domain</span>
+            <h3>Lives where your filings live.</h3>
+            <p>
+              Your IR site, your type, your colors. Visitors use their own TensorPass account or free daily
+              answers. No accounts for your team to administer.
+            </p>
+          </article>
+
+          <article class="tile tile-span-2">
+            <span class="tile-glyph tile-glyph-green" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M19.5 12a7.5 7.5 0 0 1-13.2 4.9M4.5 12a7.5 7.5 0 0 1 13.2-4.9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M17.7 3.6v3.9h-3.9M6.3 20.4v-3.9h3.9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="tile-kicker">Always current</span>
+            <h3>A new release is a rebuild away.</h3>
+            <p>
+              Publish Q4, rerun the build, and the assistant can answer from it. No fine-tuning, no re-training,
+              no stale model memory.
+            </p>
+          </article>
+
+          <article class="tile tile-span-2">
+            <span class="tile-glyph" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M5 6.5h14A1.5 1.5 0 0 1 20.5 8v7a1.5 1.5 0 0 1-1.5 1.5h-8.2L6 20v-3.5H5A1.5 1.5 0 0 1 3.5 15V8A1.5 1.5 0 0 1 5 6.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 10.7h8M8 13.7h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </span>
+            <span class="tile-kicker">Every page</span>
+            <h3>Ask IR on filings and earnings too.</h3>
+            <p>
+              The floating launcher follows investors from the press release to the 10-Q, so the follow-up
+              question never leaves your site.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tight" id="guardrails">
+      <div class="wrap">
+        <div class="compliance">
+          <div class="compliance-grid">
+            <div>
+              <p class="eyebrow eyebrow-light">Guardrails</p>
+              <h2 class="h2">Safe by <em>construction.</em></h2>
+              <p class="compliance-copy">
+                InvestorBot runs on TensorPass AI Connect, so the guardrails are part of the runtime rather than a
+                paragraph in a prompt you hope the model respects.
+              </p>
+              <span class="compliance-pill"><i></i>TensorPass AI Connect runtime</span>
+            </div>
+            <div class="guard-list">
+              <div class="guard">
+                <span class="guard-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5 5 6.2v5.4c0 4.2 2.9 7.5 7 8.9 4.1-1.4 7-4.7 7-8.9V6.2L12 3.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m8.8 11.8 2.3 2.3 4.2-4.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <div>
+                  <h3>Grounded in tool results</h3>
+                  <p>The assistant answers only from what your tools return. No outside knowledge, no improvised figures.</p>
+                </div>
+              </div>
+              <div class="guard">
+                <span class="guard-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                </span>
+                <div>
+                  <h3>Link allow-list</h3>
+                  <p>Citations can only point at URLs your tools actually returned. Invented links are rejected before an answer is shown.</p>
+                </div>
+              </div>
+              <div class="guard">
+                <span class="guard-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M12 3.8 4.8 6.7v5.1c0 4 2.8 7.2 7.2 8.6 4.4-1.4 7.2-4.6 7.2-8.6V6.7L12 3.8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 8.5v4.2M12 15.4v.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </span>
+                <div>
+                  <h3>Scoped and guarded</h3>
+                  <p>TensorPass screens questions and answers for off-topic prompts, advice requests and unapproved contact details.</p>
+                </div>
+              </div>
+              <div class="guard">
+                <span class="guard-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M5 6.5h14A1.5 1.5 0 0 1 20.5 8v7a1.5 1.5 0 0 1-1.5 1.5h-8.2L6 20v-3.5H5A1.5 1.5 0 0 1 3.5 15V8A1.5 1.5 0 0 1 5 6.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m8.7 11.8 2.2 2.2 4.4-4.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <div>
+                  <h3>Safe answers by default</h3>
+                  <p>When a question falls outside your disclosures, the visitor gets a clear referral to your IR inbox, not a guess.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="audiences">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Who it is for</p>
+            <h2 class="h2">One assistant, three happy teams.</h2>
+          </div>
+          <p class="lede">
+            IR owns the message, finance owns the numbers, and your web team owns the page. InvestorBot keeps
+            each of them in their lane.
+          </p>
+        </div>
+        <div class="aud-grid">
+          {audiences.map((aud) => (
+            <article class="aud">
+              <span class="aud-role">{aud.role}</span>
+              <h3>{aud.title}</h3>
+              <ul>
+                {aud.items.map((item) => (
+                  <li>
+                    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3.5 8.4 3 3 6-6.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Pricing</p>
+            <h2 class="h2">Simple plans. No per-question maths.</h2>
+          </div>
+          <p class="lede">
+            Every plan includes the TensorPass AI Connect assistant, a hosted MCP endpoint and unlimited
+            investor questions. You pay for documents, design and support, not for answers.
+          </p>
+        </div>
+        <div class="price-grid">
+          {plans.map((plan) => (
+            <article class:list={['plan', { 'plan-featured': plan.featured }]}>
+              <div class="plan-head">
+                <span class="plan-name">{plan.name}</span>
+                {plan.featured && <span class="plan-tag">Most popular</span>}
+              </div>
+              <div class="plan-price">
+                {plan.price}
+                {plan.unit && <small>{plan.unit}</small>}
+              </div>
+              <p class="plan-desc">{plan.desc}</p>
+              <ul class="plan-features">
+                {plan.features.map((feature) => (
+                  <li>
+                    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3.5 8.4 3 3 6-6.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    {feature}
+                  </li>
+                ))}
+              </ul>
+              <a class:list={['btn', `btn-${plan.style}`]} href={site.bookingUrl}>{plan.cta}</a>
+            </article>
+          ))}
+        </div>
+        <p class="price-note">
+          Illustrative pricing for this demo. Plans are billed monthly, and annual billing is available.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section-tight" id="faq">
+      <div class="wrap faq-grid">
+        <div class="faq-aside">
+          <p class="eyebrow">FAQ</p>
+          <h2 class="h2">Questions, answered the same way.</h2>
+          <p class="lede">
+            Something not covered here? <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a> reaches a
+            person.
+          </p>
+        </div>
+        <div class="faq-list">
+          {faqs.map((faq) => (
+            <details class="faq-item">
+              <summary>{faq.q}</summary>
+              <p class="faq-a">{faq.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tight">
+      <div class="wrap">
+        <div class="cta-band">
+          <div class="cta-copy">
+            <h2>Put your <em>filings</em> to work.</h2>
+            <p>
+              Walk through the full demo IR site, or tell us what your next earnings cycle looks like and we
+              will set up a walkthrough.
+            </p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-light" href={demo.demoPath}>Try the live demo</a>
+            <a class="btn btn-outline-light" href={site.bookingUrl}>Book a demo</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="m-footer">
+    <div class="wrap">
+      <div class="m-footer-grid">
+        <div class="m-footer-brand">
+          <a class="brand" href="/" aria-label="InvestorBot home">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M5 6.5h14a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1-1.5 1.5h-8.2L6 20v-3.5H5A1.5 1.5 0 0 1 3.5 15V8A1.5 1.5 0 0 1 5 6.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                <path d="M8 10.7h8M8 13.7h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              </svg>
+            </span>
+            InvestorBot
+          </a>
+          <p class="m-footer-about">
+            Citation-grounded AI answers for investor relations. Built on TensorPass AI Connect and the open
+            Model Context Protocol.
+          </p>
+        </div>
+        <div>
+          <h3>Product</h3>
+          <ul>
+            <li><a href="#how-it-works">How it works</a></li>
+            <li><a href="#built-for-ir">Built for IR</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Demo</h3>
+          <ul>
+            <li><a href={demo.demoPath}>Happy Co IR site</a></li>
+            <li><a href={`${demo.demoPath}/disclosures/q3-2026-earnings-release`}>Q3 2026 release</a></li>
+            <li><a href="/api/mcp">MCP endpoint</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Contact</h3>
+          <ul>
+            <li><a href={site.bookingUrl}>Book a demo</a></li>
+            <li><a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="m-footer-bottom">
+        <span>© {footerYear} InvestorBot. Working name, placeholder pricing and contact details.</span>
+        <span><strong>Happy Co (NYSE: HAPY) is fictional</strong> and all figures, filings and events shown in the demo are illustrative.</span>
+      </div>
+    </div>
+  </footer>
+</MarketingLayout>
